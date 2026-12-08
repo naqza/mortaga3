@@ -1,7 +1,9 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" translate="no" class="notranslate">
 <head>
 <meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="robots" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b3b3a">
 <title>Stockback — مواعيد إرجاع الموزعين</title>
@@ -266,17 +268,17 @@ body{
 }
 </style>
 </head>
-<body>
+<body class="notranslate">
 <div class="app">
-  <header class="topbar">
+  <header class="topbar notranslate" translate="no">
     <div class="brandmark">S</div>
     <div>
       <h1>Stockback</h1>
       <p id="pharmacyName">صيدلية النور • المهندسين</p>
     </div>
-    <div class="langswitch" id="langswitch">
-      <button data-lang="ar">AR</button>
-      <button data-lang="en">EN</button>
+    <div class="langswitch notranslate" id="langswitch" translate="no">
+      <button data-lang="ar" translate="no"><span translate="no">AR</span></button>
+      <button data-lang="en" translate="no"><span translate="no">EN</span></button>
     </div>
     <div class="iconbtn" aria-hidden="true">
       <svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-6 6v3.5L4.5 16h15L18 12.5V9a6 6 0 0 0-6-6Z"/><path d="M9.5 19a2.5 2.5 0 0 0 5 0"/></svg>
@@ -352,7 +354,7 @@ const DICT = {
     'home.foot':'الأرقام دي محسوبة من سياسة كل موزع: كام يوم قبل الانتهاء بيقبل الإرجاع، والخصم، ومين بياخد البضاعة.',
     'demo.flag':'بيانات تجريبية','share.title':'إذن إرجاع','home.next':'أقرب موعد {d}','sec.loss':'خسارة',
     'dists.note':'كل موزع ليه نافذة إرجاع مختلفة. التطبيق بيحسبها لوحده من تاريخ انتهاء التشغيلة.',
-    'st.returned':'تم الإرجاع','tick.rateWord':'استرجاع','share.last':'آخر موعد: {d}'
+    'st.returned':'تم الإرجاع','tick.rateWord':'استرجاع','share.last':'آخر موعد: {d}','sheet.backSheets':'رجوع للأذونات','sheet.savedNote':'الإذن ده متسجل بتاريخ {d}.','sheet.noItems':'أصناف الإذن ده مش محفوظة — اعمل إرجاع جديد.'
   },
   en: {
     'tab.home':'Home','tab.dists':'Distributors','tab.receipts':'Sheets','tab.policies':'Policies',
@@ -389,7 +391,7 @@ const DICT = {
     'home.foot':'Every number is computed from each distributor policy: how many days before expiry they accept returns, the fee, and who collects.',
     'demo.flag':'Sample data','share.title':'Return sheet','home.next':'nearest {d}','sec.loss':'lost',
     'dists.note':'Each distributor has its own return window. The app works it out from each batch expiry.',
-    'st.returned':'Returned','tick.rateWord':'recovered','share.last':'Last day: {d}'
+    'st.returned':'Returned','tick.rateWord':'recovered','share.last':'Last day: {d}','sheet.backSheets':'Back to sheets','sheet.savedNote':'This sheet was logged on {d}.','sheet.noItems':'Items were not stored for this sheet — create a new return.'
   }
 };
 function t(k, vars){
@@ -540,10 +542,11 @@ function render(){
   else if(route.name==='dists')v.innerHTML=viewDists(g);
   else if(route.name==='dist') v.innerHTML=viewDist(g[route.arg]);
   else if(route.name==='sheet')v.innerHTML=viewSheet(route.arg);
+  else if(route.name==='saved')v.innerHTML=viewSavedSheet(route.arg);
   else if(route.name==='policies')v.innerHTML=viewPolicies(g);
   else if(route.name==='receipts')v.innerHTML=viewReceipts();
   document.querySelectorAll('.tab').forEach(t=>{
-    const map={home:'home',dists:'dists',dist:'dists',receipts:'receipts',policies:'policies',sheet:'receipts'};
+    const map={home:'home',dists:'dists',dist:'dists',receipts:'receipts',policies:'policies',sheet:'receipts',saved:'receipts'};
     t.classList.toggle('on', t.dataset.go===map[route.name]);
   });
   bind();
@@ -825,19 +828,14 @@ function itemRow(v){
   </div>`;
 }
 
-function viewSheet(distId){
-  const g=group()[distId];
-  const d=g.d, p=pol(d);
-  const items=g.open;
+function sheetDoc(d, p, items, no, dateObj){
   const total=items.reduce((s,v)=>s+v.value,0);
   const feeAmt=Math.round(total*p.fee/100);
   const net=total-feeAmt;
-  const no='RT-'+today.getFullYear()+'-'+String(100+ (S.sheets.length+1)).slice(-3);
-  const code='SB'+distId.toUpperCase().slice(0,4)+today.getFullYear();
+  const code='SB'+d.id.toUpperCase().slice(0,4)+dateObj.getFullYear();
+  const seq=String(no).split('-').pop();
 
   return `
-  <button class="back" data-open="${distId}"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg> ${t('detail.back')}</button>
-
   <div class="sheet">
     <div class="hd">
       <div class="logo" style="background:linear-gradient(150deg,#12a594,#0b6b63)">S</div>
@@ -850,7 +848,7 @@ function viewSheet(distId){
 
     <div class="kv"><span>${t('sheet.from')}</span><span>${pharmName()}</span></div>
     <div class="kv"><span>${t('sheet.to')}</span><span>${dName(d)}</span></div>
-    <div class="kv"><span>${t('sheet.date')}</span><span>${fmtDate(today)}</span></div>
+    <div class="kv"><span>${t('sheet.date')}</span><span>${fmtDate(dateObj)}</span></div>
     <div class="kv"><span>${t('sheet.window')}</span><span>${t('sheet.windowVal',{n:p.days})}</span></div>
 
     <table class="tbl"><colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"></colgroup>
@@ -868,11 +866,22 @@ function viewSheet(distId){
     </div>
 
     <div class="barcode">${barcode(code)}</div>
-    <div style="text-align:center;font-size:9.5px;color:#94a3b8;font-weight:700;margin-top:5px;letter-spacing:1px">${code}-${String(100+(S.sheets.length+1)).slice(-3)}</div>
+    <div style="text-align:center;font-size:9.5px;color:#94a3b8;font-weight:700;margin-top:5px;letter-spacing:1px">${code}-${seq}</div>
 
     <div class="sign"><div>${t('sheet.signPh')}</div><div>${t('sheet.signRep')}</div></div>
     <div class="sheetfoot">${t('sheet.footer')}</div>
-  </div>
+  </div>`;
+}
+
+function viewSheet(distId){
+  const g=group()[distId];
+  const d=g.d, p=pol(d);
+  const items=g.open.map(v=>({name:v.name, batch:v.batch, qty:v.qty, value:v.value, expDate:v.expDate}));
+  const no='RT-'+today.getFullYear()+'-'+String(100+ (S.sheets.length+1)).slice(-3);
+
+  return `
+  <button class="back" data-open="${distId}"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg> ${t('detail.back')}</button>
+  ${sheetDoc(d, p, items, no, today)}
 
   <div class="btnrow">
     <button class="btn ghost" data-print="1">
@@ -889,6 +898,38 @@ function viewSheet(distId){
     ${t('sheet.confirm')}
   </button>
   <p class="note">${t('sheet.note',{name:dShort(d)})}</p>
+  `;
+}
+
+function viewSavedSheet(id){
+  const r=S.sheets.find(x=>String(x.id)===String(id));
+  if(!r) return emptyBox(t('receipts.empty'));
+  const d=dist(r.d);
+  const p={ days:(r.days!=null?r.days:pol(d).days), fee:(r.fee!=null?r.fee:pol(d).fee),
+            credit:r.credit||'nextInvoice', collect:r.collect||'pickup' };
+  const items=(r.items||[]).map(it=>{
+    const base=ITEMS.find(x=>x.id===it.id);
+    return { name: base ? base.name[LANG] : (it.name||'\u2014'), batch:it.batch, qty:it.qty, value:it.value,
+             expDate:new Date(it.exp) };
+  });
+  const dateObj = r.ts ? new Date(r.ts) : today;
+
+  return `
+  <button class="back" data-go="receipts"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg> ${t('sheet.backSheets')}</button>
+  ${sheetDoc(d, p, items, r.no, dateObj)}
+  ${items.length?'':`<p class="note">${t('sheet.noItems')}</p>`}
+
+  <div class="btnrow">
+    <button class="btn ghost" data-print="1">
+      <svg viewBox="0 0 24 24"><path d="M7 9V4h10v5"/><path d="M5 9h14v7h-3v4H8v-4H5z"/></svg>
+      ${t('sheet.print')}
+    </button>
+    <button class="btn ghost" data-share-saved="${r.id}">
+      <svg viewBox="0 0 24 24"><path d="M12 16V4"/><path d="M8 8l4-4 4 4"/><path d="M5 14v5h14v-5"/></svg>
+      ${t('sheet.share')}
+    </button>
+  </div>
+  <p class="note">${t('sheet.savedNote',{d:fmtDate(dateObj)})}</p>
   `;
 }
 
@@ -956,6 +997,8 @@ function bind(){
   document.querySelectorAll('[data-sheet]').forEach(el=>el.onclick=(e)=>{e.stopPropagation();go('sheet', el.dataset.sheet);});
   document.querySelectorAll('[data-print]').forEach(el=>el.onclick=()=>window.print());
   document.querySelectorAll('[data-share]').forEach(el=>el.onclick=()=>shareSheet(el.dataset.share));
+  document.querySelectorAll('[data-open-sheet]').forEach(el=>el.onclick=()=>go('saved', el.dataset.openSheet));
+  document.querySelectorAll('[data-share-saved]').forEach(el=>el.onclick=()=>shareSaved(el.dataset.shareSaved));
   document.querySelectorAll('[data-reset]').forEach(el=>el.onclick=()=>{ S={policies:{},returned:{},sheets:[]}; save(); toast(t('toast.reset')); render(); });
   document.querySelectorAll('[data-confirm]').forEach(el=>el.onclick=()=>confirmReturn(el.dataset.confirm));
   document.querySelectorAll('[data-pol]').forEach(inp=>inp.onchange=()=>{
@@ -975,7 +1018,11 @@ function confirmReturn(distId){
   const total=items.reduce((s,v)=>s+v.value,0);
   const net=total-Math.round(total*p.fee/100);
   const no='RT-'+today.getFullYear()+'-'+String(100+(S.sheets.length+1)).slice(-3);
-  S.sheets.push({id:Date.now(), ts:today.getTime(), no, d:distId, date:fmtShort(today), net, count:items.length});
+  S.sheets.push({
+    id:Date.now(), ts:today.getTime(), no, d:distId, date:fmtShort(today),
+    net, total, count:items.length, fee:p.fee, days:p.days, credit:p.credit, collect:p.collect,
+    items: items.map(v=>({ id:v.id, batch:v.batch, qty:v.qty, value:v.value, exp:v.expDate.getTime() }))
+  });
   items.forEach(v=>S.returned[v.id]=true);
   save();
   toast(t('toast.created',{no, amt:money(net)}));
@@ -992,6 +1039,22 @@ function shareSheet(distId){
     itemN(g.open.length)+' • '+money(net)+' '+cur(),
     t('share.last',{d:(g.next?fmtDate(g.next.deadline):'')}),
     t('pol.'+p.credit)
+  ].join('\n');
+  if(navigator.share){ navigator.share({title:t('share.title'), text:txt}).catch(()=>{}); }
+  else if(navigator.clipboard){ navigator.clipboard.writeText(txt).then(()=>toast(t('toast.copied'))); }
+  else { toast(t('sheet.print')); }
+}
+
+function shareSaved(id){
+  const r=S.sheets.find(x=>String(x.id)===String(id));
+  if(!r) return;
+  const d=dist(r.d);
+  const txt=[
+    t('share.title')+' — '+dName(d),
+    pharmName(),
+    itemN(r.count)+' • '+money(r.net)+' '+cur(),
+    t('share.last',{d:fmtShort(new Date(r.ts||today.getTime()))}),
+    r.no
   ].join('\n');
   if(navigator.share){ navigator.share({title:t('share.title'), text:txt}).catch(()=>{}); }
   else if(navigator.clipboard){ navigator.clipboard.writeText(txt).then(()=>toast(t('toast.copied'))); }
