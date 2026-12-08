@@ -211,6 +211,33 @@ body{
 }
 .polrow .grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
 
+/* ---------- claims ---------- */
+.seg{display:flex;gap:6px;background:#e9eef5;border-radius:13px;padding:4px;margin:0 2px 12px}
+.seg button{flex:1;border:0;background:none;font-family:inherit;font-size:11.5px;font-weight:800;color:#64748b;padding:9px 6px;border-radius:10px}
+.seg button.on{background:#fff;color:#0f766e;box-shadow:0 4px 10px -6px rgba(16,24,40,.35)}
+.claimcard{background:var(--card);border-radius:18px;padding:13px;box-shadow:var(--shadow);margin-bottom:10px;border:1px solid rgba(255,255,255,.9)}
+.claimcard .top{display:flex;align-items:center;gap:10px}
+.claimcard .no{font-size:12.5px;font-weight:800;line-height:1.3}
+.claimcard .mt{font-size:10.5px;color:var(--muted);font-weight:600;margin-top:2px}
+.claimcard .amt{margin-inline-start:auto;text-align:end;font-size:15.5px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.claimcard .amt small{display:block;font-size:9.5px;color:var(--muted);font-weight:700;margin-top:1px}
+.claimacts{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}
+.claimacts .btn{padding:10px 3px;font-size:10.5px;border-radius:11px;gap:4px}
+.claimacts .btn svg{width:13px;height:13px}
+.cform{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:9px;padding:10px;background:#f7fafc;border:1px solid #eef2f7;border-radius:13px}
+.cform label{font-size:9.5px;color:var(--muted);font-weight:800;display:block;margin-bottom:3px}
+.cform input{width:100%;border:1px solid var(--line);border-radius:10px;padding:8px 9px;font-family:inherit;font-size:12px;font-weight:800;background:#fff;color:var(--ink);font-variant-numeric:tabular-nums}
+.cform .acts{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:2px}
+.payrow{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:700;color:#0f766e;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:10px;padding:7px 9px;margin-top:7px}
+.payrow .x{margin-inline-start:auto;color:#64748b;font-weight:800;padding:2px 7px;font-size:12px}
+.mbar{display:flex;align-items:center;gap:8px;margin-top:9px;font-size:10.5px;font-weight:700}
+.mbar .t{flex:0 0 36%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mbar .b{flex:1;height:8px;border-radius:99px;background:#eef2f7;overflow:hidden}
+.mbar .b i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#12a594,#0f766e)}
+.mbar .v{flex:0 0 auto;font-variant-numeric:tabular-nums}
+.badgeok{display:inline-flex;align-items:center;gap:4px;font-size:9.5px;font-weight:800;color:#166534;background:#dcfce7;border-radius:8px;padding:3px 7px}
+.badgepart{display:inline-flex;align-items:center;gap:4px;font-size:9.5px;font-weight:800;color:#92400e;background:#fef3c7;border-radius:8px;padding:3px 7px}
+
 /* ---------- import ---------- */
 .impcta{width:100%;display:flex;align-items:center;gap:11px;margin-top:12px;background:var(--card);border:1px solid rgba(255,255,255,.9);
   border-radius:18px;padding:13px;box-shadow:var(--shadow);font-family:inherit;text-align:start;color:var(--ink)}
@@ -271,7 +298,7 @@ body{
   background:linear-gradient(180deg,rgba(238,242,247,0) 0%,rgba(238,242,247,.9) 40%,#eef2f7 100%)
 }
 .tabbar .inner{
-  display:grid;grid-template-columns:repeat(4,1fr);gap:2px;width:100%;max-width:456px;background:rgba(255,255,255,.92);
+  display:grid;grid-template-columns:repeat(5,1fr);gap:2px;width:100%;max-width:456px;background:rgba(255,255,255,.92);
   border:1px solid rgba(226,236,243,.9);border-radius:20px;padding:6px;box-shadow:0 16px 30px -18px rgba(16,24,40,.5);
   backdrop-filter:blur(10px)
 }
@@ -373,6 +400,10 @@ body{
       <svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>
       <span data-t="tab.receipts"></span>
     </button>
+    <button class="tab" data-go="claims">
+      <svg viewBox="0 0 24 24"><path d="M4 9.5 12 5l8 4.5"/><path d="M5 9.5h14v9a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 18.5z"/><path d="M9.5 13.5h5"/></svg>
+      <span data-t="tab.claims"></span>
+    </button>
     <button class="tab" data-go="policies">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2 2 2 0 1 1-4 0 1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 4.6 15a2 2 0 1 1 0-4 1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 11.5 4a2 2 0 1 1 4 0 1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 22 11a2 2 0 1 1 0 4 1.7 1.7 0 0 0-2.6 0Z"/></svg>
       <span data-t="tab.policies"></span>
@@ -384,7 +415,7 @@ body{
 
 <script>
 /* ============ language ============ */
-const BUILD = '2026-12-08 04:05';
+const BUILD = '2026-12-08 05:00';
 let LANG = 'ar';
 try{ const v=localStorage.getItem('sb:lang'); if(v==='ar'||v==='en') LANG=v; }catch(e){}
 const isAr = () => LANG==='ar';
@@ -456,6 +487,29 @@ const DICT = {
     'item.sold':'اتباع {n} في 90 يوم',
     'toast.imported':'تم استيراد {n} صنف — القائمة اتبنت من ملفك','toast.sample':'نزّل الملف التجريبي',
     'toast.profSaved':'اتحفظ التعيين: {n}','toast.profApplied':'اتطبق التعيين: {n}','toast.profDeleted':'اتمسح التعيين',
+    'tab.claims':'المستحقات','claims.title':'مستحقات للمتابعة','claims.sub':'فلوس اترجعت ولسه مستنية تتسجل على الفواتير',
+    'claims.total':'إجمالي المستحق','claims.count':'{n} مستحق','claims.oldest':'أقدم واحد من {n} يوم',
+    'claims.empty':'مفيش مستحقات مفتوحة — كل حاجة اتسجلت','claims.import':'استورد فاتورة شراء','claims.importSub':'بنطابقها مع المستحقات لوحدنا',
+    'claims.manual':'تأكيد استلام','claims.chase':'متابعة','claims.sheet':'الإذن','claims.amount':'المبلغ','claims.invno':'رقم الفاتورة',
+    'claims.confirmBtn':'تأكيد','claims.cancel':'إلغاء','claims.days':'من {n} يوم','claims.days1':'من يوم','claims.today':'النهاردة','claims.settled':'اتسجلت','claims.partial':'مسدد جزئي',
+    'claims.paid':'مسدد {amt}','claims.undo':'تراجع','claims.paidLine':'{d} · فاتورة {no}','claims.manualLine':'{d} · تأكيد يدوي',
+    'claims.month':'ملخص الشهر','claims.recovered':'اتحصل الشهر ده','claims.stillOwed':'لسه مستحق','claims.shareMonth':'مشاركة الملخص',
+    'claims.howTo':'كل إذن إرجاع بيتحول لمستحق. لما تستورد فاتورة شراء، بنشوف سطر خصم أو بونص قريب من قيمة الإذن خلال 60 يوم ونقفله — وإلا بيفضل في القائمة لحد ما تأكده بنفسك.',
+    'claims.demo':'مستحقات تجريبية','claims.none':'مفيش مستحقات للموزع ده','claims.dueFor':'مستحقات {name}',
+    'claims.settleAll':'تسجيل الباقي كمستلم','claims.settleAllHint':'لو الموزع سدد بخصم أو تسوية مختلفة',
+    'claims.fileSheet':'شوف الإذن','claims.tolerance':'بنعتبر المستحق متسجل لو الفرق أقل من {n} ج.م',
+    'inv.title':'فاتورة شراء','inv.pickTitle':'اختار فاتورة الشراء','inv.pickSub':'CSV أو Excel من الـPOS أو من الموزع',
+    'inv.mapTitle':'وصّل أعمدة الفاتورة','inv.mapSub':'الملف {f} — قولنا كل عمود بيروح فين.',
+    'inv.f.supplier':'الموزع','inv.f.invno':'رقم الفاتورة','inv.f.invdate':'تاريخ الفاتورة','inv.f.amount':'قيمة السطر (سالب = خصم)','inv.f.desc':'البيان',
+    'inv.h.supplier':'اسم المورد','inv.h.invno':'رقم المستند','inv.h.invdate':'يوم/شهر/سنة','inv.h.amount':'خصم أو بونص بالسالب','inv.h.desc':'بيساعدنا نعرف الخصم',
+    'inv.ready':'{n} تسوية جاهزة للتطبيق','inv.total':'هيتسجل','inv.matchTitle':'التسويات اللي هتتطبق','inv.none':'مفيش سطور خصم مرتبطة بمستحقات في الملف ده',
+    'inv.partial':'تسوية جزئية','inv.unalloc':'{n} سطر خصم مش مرتبط بمستحق ({amt})','inv.doImport':'طبّق التسويات','inv.lines':'{n} سطر · {c}',
+    'inv.skipped':'{n} سطر اتخطى','import.e.invno':'مفيش رقم فاتورة','import.e.amount':'القيمة مش رقم','import.e.unknowndist':'موزع غير معروف',
+    'imp.mode.stock':'ملف مخزون','imp.mode.invoice':'فاتورة شراء',
+    'toast.chaseWorking':'بنجهز الرسالة…','toast.chaseFail':'مش عارف أفتح المشاركة — الرسالة اتنسخت','toast.chaseCopied':'الرسالة اتنسخت',
+    'toast.claimSaved':'تم تسجيل {amt} ج.م','toast.claimUndone':'اتشالت التسوية','toast.invoiceApplied':'تم تطبيق {n} تسوية على المستحقات',
+    'toast.monthCopied':'الملخص اتنسخ','toast.settledAll':'تم تسجيل الباقي كمستلم',
+
 
   },
   en: {
@@ -523,6 +577,29 @@ const DICT = {
     'item.sold':'sold {n} in 90 days',
     'toast.imported':'{n} items imported — the list is built from your file','toast.sample':'Sample file downloaded',
     'toast.profSaved':'Mapping saved: {n}','toast.profApplied':'Mapping applied: {n}','toast.profDeleted':'Mapping deleted',
+    'tab.claims':'Claims','claims.title':'Dues to follow up','claims.sub':'Money returned that has not landed on an invoice yet',
+    'claims.total':'Still to be credited','claims.count':'{n} claims','claims.oldest':'oldest {n} days',
+    'claims.empty':'No open claims — everything is settled','claims.import':'Import a purchase invoice','claims.importSub':'We match it to claims for you',
+    'claims.manual':'Confirm receipt','claims.chase':'Follow up','claims.sheet':'Sheet','claims.amount':'Amount','claims.invno':'Invoice no.',
+    'claims.confirmBtn':'Confirm','claims.cancel':'Cancel','claims.days':'{n} days ago','claims.days1':'1 day ago','claims.today':'today','claims.settled':'Settled','claims.partial':'Part paid',
+    'claims.paid':'Paid {amt}','claims.undo':'Undo','claims.paidLine':'{d} · invoice {no}','claims.manualLine':'{d} · confirmed by hand',
+    'claims.month':'This month','claims.recovered':'Credited this month','claims.stillOwed':'Still owed','claims.shareMonth':'Share the summary',
+    'claims.howTo':'Every return sheet becomes a claim. When you import a purchase invoice we look for a credit, discount or bonus line close to the claim value within 60 days and close it — otherwise it waits here until you confirm it yourself.',
+    'claims.demo':'Sample claims','claims.none':'Nothing owed to this distributor','claims.dueFor':'Dues from {name}',
+    'claims.settleAll':'Mark the rest as received','claims.settleAllHint':'When the distributor settles at a different amount',
+    'claims.fileSheet':'Open the sheet','claims.tolerance':'A claim counts as settled when the gap is under {n} EGP',
+    'inv.title':'Purchase invoice','inv.pickTitle':'Pick the purchase invoice','inv.pickSub':'CSV or Excel, from your POS or from the distributor',
+    'inv.mapTitle':'Match the invoice columns','inv.mapSub':'File {f} — tell us where each field lives.',
+    'inv.f.supplier':'Supplier','inv.f.invno':'Invoice no.','inv.f.invdate':'Invoice date','inv.f.amount':'Line amount (negative = credit)','inv.f.desc':'Description',
+    'inv.h.supplier':'who billed you','inv.h.invno':'document number','inv.h.invdate':'dd/mm/yyyy','inv.h.amount':'credit or bonus as a minus','inv.h.desc':'helps spot credits',
+    'inv.ready':'{n} settlements ready to apply','inv.total':'Will be credited','inv.matchTitle':'Settlements to apply','inv.none':'No credit lines in this file match an open claim',
+    'inv.partial':'Part payment','inv.unalloc':'{n} credit lines matched no claim ({amt})','inv.doImport':'Apply the settlements','inv.lines':'{n} lines · {c}',
+    'inv.skipped':'{n} rows skipped','import.e.invno':'no invoice number','import.e.amount':'amount is not a number','import.e.unknowndist':'unknown distributor',
+    'imp.mode.stock':'Stock file','imp.mode.invoice':'Purchase invoice',
+    'toast.chaseWorking':'Preparing the message…','toast.chaseFail':"Couldn't open sharing — the message was copied",'toast.chaseCopied':'Message copied',
+    'toast.claimSaved':'EGP {amt} recorded','toast.claimUndone':'Settlement removed','toast.invoiceApplied':'{n} settlements applied to claims',
+    'toast.monthCopied':'Summary copied','toast.settledAll':'The rest is marked as received',
+
 
   }
 };
@@ -586,7 +663,7 @@ let ITEMS = DEMO_ITEMS;
 
 /* ============ state ============ */
 const KEY='mortaga3:v1';
-let S = { policies:{}, returned:{}, sheets:[], qtyEdits:{}, imported:null, profiles:{} };
+let S = { policies:{}, returned:{}, sheets:[], qtyEdits:{}, imported:null, profiles:{}, claims:null, invoices:[] };
 try{ const raw=localStorage.getItem(KEY); if(raw) S=Object.assign(S,JSON.parse(raw)); }catch(e){}
 S.qtyEdits = S.qtyEdits || {};
 
@@ -710,8 +787,10 @@ function render(){
   else if(route.name==='policies')v.innerHTML=viewPolicies(g);
   else if(route.name==='receipts')v.innerHTML=viewReceipts();
   else if(route.name==='import') v.innerHTML=viewImport();
+  else if(route.name==='claims') v.innerHTML=viewClaims();
+  else if(route.name==='invimport') v.innerHTML=viewInvImport();
   document.querySelectorAll('.tab').forEach(t=>{
-    const map={home:'home',dists:'dists',dist:'dists',receipts:'receipts',policies:'policies',sheet:'receipts',saved:'receipts'};
+    const map={home:'home',dists:'dists',dist:'dists',receipts:'receipts',policies:'policies',sheet:'receipts',saved:'receipts',claims:'claims',invimport:'claims'};
     t.classList.toggle('on', t.dataset.go===map[route.name]);
   });
   bind();
@@ -1203,8 +1282,8 @@ function bind(){
   document.querySelectorAll('[data-open-sheet]').forEach(el=>el.onclick=()=>go('saved', el.dataset.openSheet));
   document.querySelectorAll('[data-share-saved]').forEach(el=>el.onclick=()=>shareSaved(el.dataset.shareSaved));
   document.querySelectorAll('[data-reset]').forEach(el=>el.onclick=()=>{
-    S={policies:{},returned:{},sheets:[],qtyEdits:{},imported:null,profiles:(S.profiles||{})};
-    save(); rebuildFromState();
+    S={policies:{},returned:{},sheets:[],qtyEdits:{},imported:null,profiles:(S.profiles||{}),claims:null,invoices:[]};
+    save(); rebuildFromState(); ensureClaims();
     IMP={step:1,file:'',headers:[],rows:[],map:{},profile:'',err:'',parsed:null};
     toast(t('toast.reset')); render();
   });
@@ -1219,6 +1298,26 @@ function bind(){
     };
     inp.onblur=()=>{ if(inp.onchange) inp.onchange(); };
   });
+  document.querySelectorAll('[data-claim-form]').forEach(b=>b.onclick=()=>{ CLAIM_OPEN=b.dataset.claimForm; render(); });
+  document.querySelectorAll('[data-claim-cancel]').forEach(b=>b.onclick=()=>{ CLAIM_OPEN=null; render(); });
+  document.querySelectorAll('[data-claim-save]').forEach(b=>b.onclick=()=>saveManualPayment(b.dataset.claimSave));
+  document.querySelectorAll('[data-claim-all]').forEach(b=>b.onclick=()=>settleAll(b.dataset.claimAll));
+  document.querySelectorAll('[data-claim-chase]').forEach(b=>b.onclick=()=>chaseClaim(b.dataset.claimChase));
+  document.querySelectorAll('[data-claim-undo]').forEach(b=>b.onclick=()=>undoPayment(b.dataset.claimUndo, +b.dataset.pay));
+  document.querySelectorAll('[data-claim-sheet]').forEach(b=>b.onclick=()=>{ if(b.dataset.claimSheet) go('saved', b.dataset.claimSheet); });
+  document.querySelectorAll('[data-month-share]').forEach(b=>b.onclick=()=>shareMonth());
+  const invFile=document.getElementById('invFile');
+  document.querySelectorAll('[data-inv-pick]').forEach(b=>b.onclick=()=>{ if(invFile) invFile.click(); });
+  if(invFile) invFile.onchange=()=>{ const f=invFile.files&&invFile.files[0]; if(f) loadInvFile(f); };
+  document.querySelectorAll('[data-invmap]').forEach(sel=>sel.onchange=()=>{
+    const k=sel.dataset.invmap;
+    if(sel.value==='') delete INVI.map[k]; else INVI.map[k]=sel.value;
+    INVI.parsed=null; render();
+  });
+  document.querySelectorAll('[data-inv-back]').forEach(b=>b.onclick=()=>{ INVI.step=1; INVI.err=''; render(); });
+  document.querySelectorAll('[data-inv-preview]').forEach(b=>b.onclick=()=>{ INVI.parsed=buildInvImport(); INVI.step=3; render(); });
+  document.querySelectorAll('[data-inv-backmap]').forEach(b=>b.onclick=()=>{ INVI.step=2; render(); });
+  document.querySelectorAll('[data-inv-apply]').forEach(b=>b.onclick=()=>applyInvImport());
   const posFile=document.getElementById('posFile');
   document.querySelectorAll('[data-imp-pick]').forEach(b=>b.onclick=()=>{ if(posFile) posFile.click(); });
   if(posFile) posFile.onchange=()=>{ const f=posFile.files&&posFile.files[0]; if(f) loadPosFile(f); };
@@ -1321,39 +1420,51 @@ async function svgToPng(src){
   return c.toDataURL('image/png');
 }
 
-async function exportSheetPDF(no){
+async function captureSheetPDF(no){
   const sheet=document.querySelector('.sheet');
-  if(!sheet) return;
-  toast(t('toast.pdfWorking'));
-  let exporting=false;
+  if(!sheet) throw new Error('nosheet');
+  const h2c=await loadH2C();
+  const logoImgEl=sheet.querySelector('.hd .logo img');
+  let logoBack=null;
+  sheet.classList.add('exporting');
   try{
-    const h2c=await loadH2C();
-    sheet.classList.add('exporting'); exporting=true;
-    const logoImgEl=sheet.querySelector('.hd .logo img');
-    let logoBack=null;
     if(logoImgEl && logoImgEl.src.indexOf('data:image/svg')===0){
       logoBack=logoImgEl.src;
       try{ logoImgEl.src=await svgToPng(logoBack); }catch(e){}
       await new Promise(r=>setTimeout(r,120));
     }
     const canvas=await h2c(sheet,{scale:3,backgroundColor:'#ffffff',logging:false,useCORS:true});
-    sheet.classList.remove('exporting'); exporting=false;
-    if(logoBack && logoImgEl) logoImgEl.src=logoBack;
     const blob=jpegToPDF(canvas.toDataURL('image/jpeg',0.92), canvas.width, canvas.height);
     const fname='Stockback-'+(no||'sheet')+'-'+String(LANG).toUpperCase()+'.pdf';
-    const file=new File([blob],fname,{type:'application/pdf'});
-    const url=URL.createObjectURL(blob);
-    const a=document.createElement('a'); a.href=url; a.download=fname; a.rel='noopener';
+    return new File([blob],fname,{type:'application/pdf'});
+  } finally {
+    sheet.classList.remove('exporting');
+    if(logoBack && logoImgEl) logoImgEl.src=logoBack;
+  }
+}
+async function exportSheetPDF(no){
+  if(!document.querySelector('.sheet')) return;
+  toast(t('toast.pdfWorking'));
+  try{
+    const file=await captureSheetPDF(no);
+    const url=URL.createObjectURL(file);
+    const a=document.createElement('a'); a.href=url; a.download=file.name; a.rel='noopener';
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(()=>URL.revokeObjectURL(url),6000);
     toast(t('toast.pdfReady'));
     if(navigator.canShare && navigator.canShare({files:[file]})){
       try{ await navigator.share({files:[file], title:t('sheet.title')}); }catch(e){}
     }
-  }catch(e){
-    if(exporting) sheet.classList.remove('exporting');
-    toast(t('toast.pdfFail'));
-  }
+  }catch(e){ toast(t('toast.pdfFail')); }
+}
+async function pdfFileForSheet(id){
+  const sh=(S.sheets||[]).find(x=>String(x.id)===String(id));
+  if(!sh) return null;
+  const prev={name:route.name, arg:route.arg};
+  go('saved', id);
+  await new Promise(r=>setTimeout(r,300));
+  try{ return await captureSheetPDF(sh.no); }
+  finally{ go(prev.name, prev.arg); }
 }
 
 function recalcSheet(){
@@ -1383,12 +1494,15 @@ function confirmReturn(distId){
   const total=items.reduce((s,v)=>s+v.value,0);
   const net=total-Math.round(total*p.fee/100);
   const no='RT-'+today.getFullYear()+'-'+String(100+(S.sheets.length+1)).slice(-3);
+  const sid=Date.now();
   S.sheets.push({
-    id:Date.now(), ts:today.getTime(), no, d:distId, date:fmtShort(today),
+    id:sid, ts:today.getTime(), no, d:distId, date:fmtShort(today),
     net, total, count:items.length, fee:p.fee, days:p.days, credit:p.credit, collect:p.collect,
     items: items.map(v=>({ id:v.id, batch:v.batch, qty:v.qty, value:v.value, exp:v.expDate.getTime() }))
   });
   items.forEach(v=>S.returned[v.id]=true);
+  S.claims=S.claims||[];
+  S.claims.push({ id:'c'+sid, d:distId, ts:today.getTime(), amount:net, sheetNo:no, sheetId:sid, items:items.length, payments:[] });
   save();
   toast(t('toast.created',{no, amt:money(net)}));
   go('receipts');
@@ -1748,6 +1862,7 @@ function downloadSampleXLSX(){
 function viewImport(){
   return `
   <div class="sec"><h2>${t('import.title')}</h2><span>${t('import.stepOf',{n:IMP.step})}</span></div>
+  <div class="seg"><button class="on" data-go="import">${t('imp.mode.stock')}</button><button data-go="invimport">${t('imp.mode.invoice')}</button></div>
   <div class="steps">
     ${[1,2,3].map(n=>`<div class="st ${IMP.step===n?'on':(IMP.step>n?'done':'')}"><i>${IMP.step>n?'✓':n}</i>${t('import.s'+n)}</div>`).join('')}
   </div>
@@ -1868,6 +1983,453 @@ function impPreview(){
   </div>`;
 }
 
+/* ============ claims (dues to follow up) ============ */
+let CLAIM_OPEN=null;
+
+function demoClaims(){
+  const mk=(d,days,amount,no,items)=>({ id:'dc-'+d+'-'+days, d, ts:addDays(today,-days).getTime(), amount, sheetNo:no, sheetId:null, items, payments:[], demo:true });
+  return [
+    mk('ibnsina', 51, 2340, 'RT-2026-092', 3),
+    mk('ucp',     34, 1209, 'RT-2026-097', 2),
+    mk('eva',     12, 1757, 'RT-2026-099', 3),
+    mk('alex',     9,  870, 'RT-2026-104', 1)
+  ];
+}
+function ensureClaims(){
+  let changed=false;
+  if(!Array.isArray(S.claims)){
+    S.claims = (S.sheets&&S.sheets.length) ? [] : demoClaims();
+    changed=true;
+  }
+  (S.sheets||[]).forEach(sh=>{
+    if(!S.claims.some(c=>c.sheetId && String(c.sheetId)===String(sh.id))){
+      S.claims.push({ id:'c'+sh.id, d:sh.d, ts:sh.ts, amount:sh.net, sheetNo:sh.no, sheetId:sh.id, items:sh.count, payments:[] });
+      changed=true;
+    }
+  });
+  if(changed) save();
+}
+const claimPaid = c => (c.payments||[]).reduce((s,p)=>s+p.amount,0);
+const claimLeft = c => Math.max(0, c.amount - claimPaid(c));
+const claimTol  = c => Math.max(10, Math.round(c.amount*0.03));
+const claimDays = c => Math.max(0, Math.round((today.getTime()-c.ts)/DAY));
+function claimAge(c){
+  const n=claimDays(c);
+  if(n<=0) return t('claims.today');
+  if(n===1) return t('claims.days1');
+  return t('claims.days',{n});
+}
+function invN(n){
+  if(isAr()) return n===1?'فاتورة واحدة':(n===2?'فاتورتين':n+' فواتير');
+  return n===1?'1 invoice':n+' invoices';
+}
+function claimState(c){
+  const left=claimLeft(c);
+  if(left<=claimTol(c)) return 'settled';
+  return claimPaid(c)>0 ? 'partial' : 'open';
+}
+
+function chaseText(c){
+  const d=dist(c.d), name=d?dName(d):'';
+  const dt=new Date(c.ts), left=claimLeft(c);
+  if(isAr()){
+    return `مساء الخير ${name}،\nبنراجع مع حضرتك إذن الإرجاع رقم ${c.sheetNo} بتاريخ ${fmtDate(dt)} بقيمة ${money(left)} ${cur()}.\nلو ينفع نراجعه مع بعض ونشوفه على الفاتورة الجاية، وشكراً لتعاونكم.\n${pharmName()}`;
+  }
+  return `Good evening ${name},\nFollowing up on return sheet ${c.sheetNo} dated ${fmtDate(dt)} for ${money(left)} ${cur()}.\nCould you check it when you get a chance and add it to the next invoice? Thank you.\n${pharmName()}`;
+}
+async function copyText(txt){
+  try{ await navigator.clipboard.writeText(txt); return true; }
+  catch(e){
+    const ta=document.createElement('textarea'); ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); }catch(_){}
+    ta.remove(); return true;
+  }
+}
+async function chaseClaim(id){
+  const c=(S.claims||[]).find(x=>x.id===id);
+  if(!c) return;
+  const text=chaseText(c);
+  toast(t('toast.chaseWorking'));
+  let file=null;
+  if(c.sheetId){ try{ file=await pdfFileForSheet(c.sheetId); }catch(e){ file=null; } }
+  try{
+    if(navigator.share){
+      const payload={ text };
+      if(file && navigator.canShare && navigator.canShare({files:[file]})) payload.files=[file];
+      await navigator.share(payload);
+    } else {
+      await copyText(text); toast(t('toast.chaseCopied'));
+    }
+  }catch(e){
+    if(e && (e.name==='AbortError' || /cancel/i.test(String(e.message||'')))) return;
+    await copyText(text); toast(t('toast.chaseFail'));
+  }
+}
+function saveManualPayment(id){
+  const c=(S.claims||[]).find(x=>x.id===id);
+  if(!c) return;
+  const amtEl=document.getElementById('cam-'+id), invEl=document.getElementById('cinv-'+id);
+  let amt=parseNumCell(amtEl?amtEl.value:'');
+  if(!isFinite(amt)||amt<=0) amt=claimLeft(c);
+  amt=Math.max(1, Math.min(Math.round(amt), claimLeft(c)));
+  c.payments=c.payments||[];
+  c.payments.push({ ts:Date.now(), amount:amt, invNo:(invEl&&invEl.value.trim())||'', manual:true });
+  save(); CLAIM_OPEN=null;
+  toast(t('toast.claimSaved',{amt:money(amt)}));
+  render();
+}
+function settleAll(id){
+  const c=(S.claims||[]).find(x=>x.id===id);
+  if(!c) return;
+  const left=claimLeft(c);
+  if(left<=0) return;
+  c.payments=c.payments||[];
+  c.payments.push({ ts:Date.now(), amount:left, invNo:'', manual:true });
+  save(); CLAIM_OPEN=null; toast(t('toast.settledAll')); render();
+}
+function undoPayment(id, idx){
+  const c=(S.claims||[]).find(x=>x.id===id);
+  if(!c||!c.payments||!c.payments[idx]) return;
+  c.payments.splice(idx,1); save(); toast(t('toast.claimUndone')); render();
+}
+
+function monthFigures(){
+  const claims=S.claims||[];
+  const m0=new Date(today.getFullYear(),today.getMonth(),1).getTime();
+  const rec=claims.reduce((s,c)=>s+(c.payments||[]).filter(p=>p.ts>=m0).reduce((a,p)=>a+p.amount,0),0);
+  const owed={};
+  claims.forEach(c=>{ const l=claimLeft(c); if(l>0) owed[c.d]=(owed[c.d]||0)+l; });
+  const total=Object.keys(owed).reduce((s,k)=>s+owed[k],0);
+  return { rec, owed, total };
+}
+function monthSummaryText(){
+  const f=monthFigures();
+  const mname=new Intl.DateTimeFormat(LOC(),{month:'long',year:'numeric'}).format(today);
+  const lines=Object.keys(f.owed).map(id=>{ const d=dist(id); return `• ${d?dName(d):id}: ${money(f.owed[id])} ${cur()}`; });
+  return (isAr()
+    ? `ملخص مستحقات ${mname}\nاتحصل: ${money(f.rec)} ج.م\nلسه مستحق: ${money(f.total)} ج.م\n${lines.join('\n')}\n${pharmName()}`
+    : `Claims summary — ${mname}\nCredited: ${money(f.rec)} ${cur()}\nStill owed: ${money(f.total)} ${cur()}\n${lines.join('\n')}\n${pharmName()}`);
+}
+async function shareMonth(){
+  const text=monthSummaryText();
+  try{
+    if(navigator.share){ await navigator.share({text}); return; }
+  }catch(e){ if(e && e.name==='AbortError') return; }
+  await copyText(text); toast(t('toast.monthCopied'));
+}
+
+function monthCard(){
+  const f=monthFigures();
+  const rows=Object.keys(f.owed).map(id=>({id, d:dist(id), v:f.owed[id]})).sort((a,b)=>b.v-a.v);
+  const max=Math.max(1,...rows.map(r=>r.v));
+  return `<div class="impcard">
+    <div class="ttl">${t('claims.month')}</div>
+    <div class="prow"><span><div class="nm">${t('claims.recovered')}</div>
+      <div class="mt">${esc(new Intl.DateTimeFormat(LOC(),{month:'long',year:'numeric'}).format(today))}</div></span>
+      <span class="vl" style="color:#0f766e">${money(f.rec)} ${cur()}</span></div>
+    ${rows.map(r=>`<div class="mbar"><span class="t">${esc(r.d?dShort(r.d):'—')}</span>
+      <span class="b"><i style="width:${Math.max(6,Math.round(r.v/max*100))}%"></i></span>
+      <span class="v">${money(r.v)}</span></div>`).join('')}
+    <div class="prow" style="border-bottom:0"><span><div class="nm">${t('claims.stillOwed')}</div></span>
+      <span class="vl">${money(f.total)} ${cur()}</span></div>
+    <button class="btn ghost" data-month-share="1" style="margin-top:9px">${t('claims.shareMonth')}</button>
+  </div>`;
+}
+
+function claimCard(c){
+  const d=dist(c.d);
+  const left=claimLeft(c), paid=claimPaid(c), st=claimState(c);
+  const dt=new Date(c.ts);
+  const openForm=CLAIM_OPEN===c.id;
+  return `
+  <div class="claimcard">
+    <div class="top">
+      <div class="logo" style="background:linear-gradient(150deg,${d?d.c1:'#94a3b8'},${d?d.c2:'#64748b'})">${d?d.ini:'?'}</div>
+      <div>
+        <div class="no">${esc(c.sheetNo)}${d?` · ${esc(dShort(d))}`:''}</div>
+        <div class="mt">${fmtShort(dt)} · ${claimAge(c)}${c.demo?` · ${t('claims.demo')}`:''}</div>
+      </div>
+      <div class="amt">${money(left)}<small>${cur()} ${st==='settled'?t('claims.settled'):(st==='partial'?t('claims.partial'):t('claims.total'))}</small></div>
+    </div>
+    ${(c.payments||[]).map((p,i)=>`<div class="payrow">
+      <span>${money(p.amount)} ${cur()} · ${p.invNo?esc(t('claims.paidLine',{d:fmtShort(new Date(p.ts)),no:p.invNo})):esc(t('claims.manualLine',{d:fmtShort(new Date(p.ts))}))}</span>
+      <span class="x" data-claim-undo="${esc(c.id)}" data-pay="${i}">✕</span></div>`).join('')}
+    ${openForm?`<div class="cform">
+      <div><label>${t('claims.amount')}</label><input id="cam-${esc(c.id)}" type="number" inputmode="decimal" min="1" value="${left}"></div>
+      <div><label>${t('claims.invno')}</label><input id="cinv-${esc(c.id)}" type="text" inputmode="text" value=""></div>
+      <div class="acts">
+        <button class="btn ghost" data-claim-cancel="${esc(c.id)}">${t('claims.cancel')}</button>
+        <button class="btn" data-claim-save="${esc(c.id)}">${t('claims.confirmBtn')}</button>
+      </div>
+      <div style="grid-column:1/-1">
+        <button class="back" style="color:#0f766e;font-size:10px" data-claim-all="${esc(c.id)}">${t('claims.settleAll')}</button>
+        <div class="mt" style="font-size:9px;color:#94a3b8">${t('claims.settleAllHint')}</div>
+      </div>
+    </div>`:''}
+    ${st==='settled'
+      ? `<div class="claimacts" style="grid-template-columns:1fr">
+          <button class="btn ghost" data-claim-sheet="${esc(c.sheetId||'')}" ${c.sheetId?'':'disabled style="opacity:.45"'}>${t('claims.fileSheet')}</button>
+        </div>`
+      : `<div class="claimacts">
+          <button class="btn ghost" data-claim-form="${esc(c.id)}">${t('claims.manual')}</button>
+          <button class="btn" data-claim-chase="${esc(c.id)}">${t('claims.chase')}</button>
+          <button class="btn ghost" data-claim-sheet="${esc(c.sheetId||'')}" ${c.sheetId?'':'disabled style="opacity:.45"'}>${t('claims.fileSheet')}</button>
+        </div>`}
+  </div>`;
+}
+
+function viewClaims(){
+  const claims=(S.claims||[]).slice();
+  const open=claims.filter(c=>claimState(c)!=='settled');
+  const total=open.reduce((s,c)=>s+claimLeft(c),0);
+  const oldest=open.length?Math.max(...open.map(claimDays)):0;
+  const byD={};
+  open.forEach(c=>{ (byD[c.d]=byD[c.d]||[]).push(c); });
+  const groups=Object.keys(byD).map(id=>({ id, d:dist(id),
+      claims:byD[id].slice().sort((a,b)=>a.ts-b.ts),
+      total:byD[id].reduce((s,c)=>s+claimLeft(c),0) }))
+    .sort((a,b)=>b.total-a.total);
+  const settled=claims.filter(c=>claimState(c)==='settled').sort((a,b)=>b.ts-a.ts).slice(0,3);
+
+  return `
+  <div class="sec"><h2>${t('claims.title')}</h2><span>${t('claims.count',{n:open.length})}</span></div>
+  <section class="hero" style="background:linear-gradient(150deg,#0b3b3a 0%,#0f766e 55%,#14a89a 100%)">
+    <div class="lbl">${t('claims.sub')}</div>
+    <div class="amount">${money(total)}<small>${cur()}</small></div>
+    <div class="sub">${t('claims.count',{n:open.length})}${oldest?` • ${t('claims.oldest',{n:oldest})}`:''}</div>
+    <div class="cta"><button class="primary" data-go="invimport">${t('claims.import')}</button></div>
+  </section>
+  ${monthCard()}
+  ${groups.length?groups.map(g=>`
+    <div class="sec"><h2>${esc(g.d?dName(g.d):'—')}</h2><span>${money(g.total)} ${cur()}</span></div>
+    ${g.claims.map(c=>claimCard(c)).join('')}`).join(''):emptyBox(t('claims.empty'))}
+  ${settled.length?`
+    <div class="sec"><h2>${t('claims.settled')}</h2><span>${settled.length}</span></div>
+    ${settled.map(c=>claimCard(c)).join('')}`:''}
+  <p class="note">${t('claims.howTo')}</p>
+  <p class="buildline">Stockback · ${t('build.label')} ${BUILD}</p>`;
+}
+
+/* ============ purchase invoice import ============ */
+const INV_FIELDS=[
+  {k:'supplier',req:true},{k:'invno',req:true},{k:'invdate',req:true},{k:'amount',req:true},{k:'desc',req:false}
+];
+const INV_SYN={
+  supplier:['الموزع','اسم الموزع','المورد','اسم المورد','الشركه','supplier','supplier name','distributor','vendor','company'],
+  invno:['رقم الفاتوره','الفاتوره','رقم المستند','رقم الاذن','فاتوره','invoice no','invoice number','invoice','bill no','doc no','document','document no','reference'],
+  invdate:['تاريخ الفاتوره','تاريخ المستند','التاريخ','invoice date','date','bill date','doc date'],
+  amount:['قيمه السطر','القيمه','المبلغ','الصافي','الاجمالي','خصم','بونص','amount','value','line total','total','net','credit','discount','debit'],
+  desc:['البيان','الوصف','الصنف','ملاحظات','description','item','line','details','notes','type']
+};
+const CREDIT_HINT=/(خصم|بونص|مكافا|تسوي|مرتجع|رصيد|discount|bonus|credit|return|adjust|rebate|allowance)/i;
+
+let INVI = { step:1, file:'', headers:[], rows:[], map:{}, err:'', parsed:null };
+
+function autoMapInv(headers){
+  const map={}, sq=headers.map(h=>squash(h)), used=()=>Object.values(map).map(Number);
+  INV_FIELDS.forEach(f=>{
+    const syns=(INV_SYN[f.k]||[]).map(squash);
+    let hit=-1;
+    for(const s of syns){
+      const i=sq.findIndex((x,ix)=>x===s && !used().includes(ix));
+      if(i>-1){ hit=i; break; }
+    }
+    if(hit<0) for(const s of syns){
+      if(s.length<4) continue;
+      const i=sq.findIndex((x,ix)=>x.includes(s) && !used().includes(ix));
+      if(i>-1){ hit=i; break; }
+    }
+    if(hit>=0) map[f.k]=String(hit);
+  });
+  return map;
+}
+function loadInvFile(file){
+  INVI.err=''; INVI.parsed=null; INVI.step=1; INVI.file='';
+  const isX = /\.(xlsx|xlsm|xls)$/i.test(file.name||'') || /spreadsheet|ms-excel/i.test(file.type||'');
+  const done = grid => {
+    grid=(grid||[]).filter(r=>r.some(c=>String(c==null?'':c).trim()!==''));
+    if(grid.length<2){ INVI.err=t('import.e.empty'); render(); return; }
+    INVI.file=file.name||'file';
+    INVI.headers=grid[0].map((h,i)=>{ const s=String(h==null?'':h).trim(); return s||('#'+(i+1)); });
+    INVI.rows=grid.slice(1).map(r=>{ const a=r.slice(0,INVI.headers.length); while(a.length<INVI.headers.length) a.push(''); return a; });
+    INVI.map=autoMapInv(INVI.headers);
+    INVI.step=2; INVI.err=''; render();
+  };
+  if(isX){
+    toast(t('import.reading'));
+    loadSheetJS().then(()=>file.arrayBuffer()).then(buf=>{
+      const wb=XLSX.read(new Uint8Array(buf),{type:'array',cellDates:true});
+      const ws=wb.Sheets[wb.SheetNames[0]];
+      done(XLSX.utils.sheet_to_json(ws,{header:1,raw:true,defval:'',blankrows:false}));
+    }).catch(()=>{ INVI.err=t('import.e.read'); render(); });
+    return;
+  }
+  file.text().then(txt=>done(parseCSV(txt, detectDelim(txt)))).catch(()=>{ INVI.err=t('import.e.read'); render(); });
+}
+function buildInvImport(){
+  const idx=k=>{ const v=INVI.map[k]; return (v==null||v==='')?-1:+v; };
+  const iS=idx('supplier'), iN=idx('invno'), iD=idx('invdate'), iA=idx('amount'), iT=idx('desc');
+  const out={matches:[],skipped:[],credits:0,unallocated:0,unallocCount:0,invCount:0,lines:0};
+  const credits=[], invs=new Set();
+  INVI.rows.forEach((r,ri)=>{
+    const line=ri+2;
+    const sup=String(r[iS]==null?'':r[iS]).trim();
+    const invno=String(r[iN]==null?'':r[iN]).trim();
+    const dt=parseDateCell(r[iD]);
+    const amt=parseNumCell(r[iA]);
+    const desc=iT>=0?String(r[iT]==null?'':r[iT]).trim():'';
+    if(!sup){ out.skipped.push({line,code:'import.e.sup'}); return; }
+    if(!invno){ out.skipped.push({line,code:'import.e.invno'}); return; }
+    if(!dt){ out.skipped.push({line,code:'import.e.date',arg:String(r[iD]==null?'':r[iD]).slice(0,14)||'—'}); return; }
+    if(!isFinite(amt)){ out.skipped.push({line,code:'import.e.amount'}); return; }
+    const d=matchDist(sup);
+    if(!d){ out.skipped.push({line,code:'import.e.unknowndist'}); return; }
+    out.lines++; invs.add(d.id+'|'+invno);
+    if(amt<0 || (CREDIT_HINT.test(desc) && amt>0)) credits.push({ d:d.id, invno, dt, amount:Math.abs(amt), desc });
+  });
+  out.invCount=invs.size;
+  const open=(S.claims||[]).filter(c=>claimState(c)!=='settled');
+  const alloc={};
+  const leftOf=c=>Math.max(0, claimLeft(c)-(alloc[c.id]||0));
+  const inWindow=(c,dt)=>{ const diff=(dt.getTime()-c.ts)/DAY; return diff>=-7 && diff<=60; };
+  credits.sort((a,b)=>a.dt-b.dt);
+  const used=new Set();
+  credits.forEach((cr,ci)=>{
+    const cands=open.filter(c=>c.d===cr.d && leftOf(c)>0 && inWindow(c,cr.dt))
+      .sort((a,b)=>Math.abs(leftOf(a)-cr.amount)-Math.abs(leftOf(b)-cr.amount));
+    const c=cands[0];
+    if(c && Math.abs(leftOf(c)-cr.amount)<=claimTol(c)){
+      alloc[c.id]=(alloc[c.id]||0)+cr.amount; used.add(ci);
+      out.matches.push({claimId:c.id, amount:cr.amount, invno:cr.invno, dt:isoOf(cr.dt), partial:false});
+    }
+  });
+  credits.forEach((cr,ci)=>{
+    if(used.has(ci)) return;
+    const cands=open.filter(c=>c.d===cr.d && leftOf(c)>0 && inWindow(c,cr.dt)).sort((a,b)=>a.ts-b.ts);
+    const c=cands[0];
+    if(c && cr.amount<leftOf(c) && cr.amount>=Math.max(20,leftOf(c)*0.05)){
+      alloc[c.id]=(alloc[c.id]||0)+cr.amount; used.add(ci);
+      out.matches.push({claimId:c.id, amount:cr.amount, invno:cr.invno, dt:isoOf(cr.dt), partial:true});
+    }
+  });
+  credits.forEach((cr,ci)=>{
+    if(used.has(ci)) return;
+    const cands=open.filter(c=>c.d===cr.d && leftOf(c)>0 && inWindow(c,cr.dt))
+      .sort((a,b)=>Math.abs(leftOf(a)-cr.amount)-Math.abs(leftOf(b)-cr.amount));
+    const c=cands[0];
+    if(c && Math.abs(leftOf(c)-cr.amount)<=claimTol(c)){
+      alloc[c.id]=(alloc[c.id]||0)+cr.amount; used.add(ci);
+      out.matches.push({claimId:c.id, amount:cr.amount, invno:cr.invno, dt:isoOf(cr.dt), partial:false});
+    }
+  });
+  out.credits=credits.length;
+  credits.forEach((cr,ci)=>{ if(!used.has(ci)){ out.unallocCount++; out.unallocated+=cr.amount; } });
+  return out;
+}
+function applyInvImport(){
+  const p=INVI.parsed;
+  if(!p||!p.matches.length) return;
+  p.matches.forEach(m=>{
+    const c=(S.claims||[]).find(x=>x.id===m.claimId);
+    if(!c) return;
+    c.payments=c.payments||[];
+    c.payments.push({ ts:Date.now(), amount:m.amount, invNo:m.invno, invDate:m.dt, auto:true });
+  });
+  S.invoices=(S.invoices||[]).concat([{ at:Date.now(), file:INVI.file||'', n:p.matches.length }]);
+  save();
+  const n=p.matches.length;
+  INVI={ step:1, file:'', headers:[], rows:[], map:{}, err:'', parsed:null };
+  toast(t('toast.invoiceApplied',{n}));
+  go('claims');
+}
+
+function invPick(){
+  return `
+  <div class="sec"><h2>${t('inv.title')}</h2><span>${t('import.stepOf',{n:INVI.step})}</span></div>
+  <div class="seg"><button data-go="import">${t('imp.mode.stock')}</button><button class="on" data-go="invimport">${t('imp.mode.invoice')}</button></div>
+  <div class="steps">${[1,2,3].map(n=>`<div class="st ${INVI.step===n?'on':(INVI.step>n?'done':'')}"><i>${INVI.step>n?'✓':n}</i>${t('import.s'+n)}</div>`).join('')}</div>
+  <div class="impcard">
+    <div class="drop">
+      <div class="big">${t('inv.pickTitle')}</div>
+      <div class="sm">${t('inv.pickSub')}</div>
+      <div class="btnrow" style="grid-template-columns:1fr;margin-top:12px">
+        <button class="btn" data-inv-pick="1">
+          <svg viewBox="0 0 24 24"><path d="M12 16V4"/><path d="M7.5 8.5 12 4l4.5 4.5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+          ${t('import.choose')}
+        </button>
+      </div>
+      <input type="file" id="invFile" accept=".csv,.txt,.xlsx,.xls,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
+    </div>
+    ${INVI.err?`<div class="alert err">${esc(INVI.err)}</div>`:''}
+    ${INVI.file?`<div class="alert ok">${esc(t('import.loaded',{f:INVI.file,n:INVI.rows.length,c:INVI.headers.length}))}</div>`:''}
+    <div class="sub" style="margin-top:9px">${t('claims.howTo')}</div>
+  </div>`;
+}
+function invMap(){
+  const missing=INV_FIELDS.filter(f=>f.req&&(INVI.map[f.k]==null||INVI.map[f.k]==='')).map(f=>t('inv.f.'+f.k));
+  return `
+  <div class="sec"><h2>${t('inv.title')}</h2><span>${t('import.stepOf',{n:2})}</span></div>
+  <div class="steps">${[1,2,3].map(n=>`<div class="st ${INVI.step===n?'on':(INVI.step>n?'done':'')}"><i>${INVI.step>n?'✓':n}</i>${t('import.s'+n)}</div>`).join('')}</div>
+  <div class="impcard">
+    <div class="ttl">${t('inv.mapTitle')}</div>
+    <div class="sub">${esc(t('inv.mapSub',{f:INVI.file}))}</div>
+    <div style="margin-top:6px">
+    ${INV_FIELDS.map(f=>{
+      const sel=(INVI.map[f.k]==null?'':String(INVI.map[f.k]));
+      return `<div class="maprow">
+        <div class="fl">${t('inv.f.'+f.k)}<em>${f.req?t('inv.h.'+f.k):t('import.optional')+' · '+t('inv.h.'+f.k)}</em></div>
+        <select data-invmap="${f.k}" class="${f.req&&sel===''?'bad':''}">
+          <option value="">${t('import.none')}</option>
+          ${INVI.headers.map((h,i)=>`<option value="${i}" ${String(i)===sel?'selected':''}>${esc(h)}</option>`).join('')}
+        </select>
+      </div>`;
+    }).join('')}
+    </div>
+    ${missing.length?`<div class="alert err">${esc(t('import.missing',{f:missing.join(' · ')}))}</div>`:''}
+  </div>
+  <div class="btnrow" style="grid-template-columns:1fr 1fr">
+    <button class="btn ghost" data-inv-back="1">${t('import.back')}</button>
+    <button class="btn" data-inv-preview="1" ${missing.length?'disabled style="opacity:.45"':''}>${t('import.preview')}</button>
+  </div>`;
+}
+function invPreview(){
+  const p=INVI.parsed||buildInvImport();
+  INVI.parsed=p;
+  const total=p.matches.reduce((s,m)=>s+m.amount,0);
+  const byClaim={};
+  p.matches.forEach(m=>{ (byClaim[m.claimId]=byClaim[m.claimId]||[]).push(m); });
+  return `
+  <div class="sec"><h2>${t('inv.title')}</h2><span>${t('import.stepOf',{n:3})}</span></div>
+  <div class="steps">${[1,2,3].map(n=>`<div class="st ${INVI.step===n?'on':(INVI.step>n?'done':'')}"><i>${INVI.step>n?'✓':n}</i>${t('import.s'+n)}</div>`).join('')}</div>
+  <div class="impcard">
+    <div class="alert ${p.matches.length?'ok':'warn'}" style="margin:0">${esc(p.matches.length?t('inv.ready',{n:p.matches.length}):t('inv.none'))}</div>
+    <div class="prow"><span><div class="nm">${t('inv.total')}</div>
+      <div class="mt">${esc(t('inv.lines',{n:p.lines,c:invN(p.invCount)}))}</div></span>
+      <span class="vl">${money(total)} ${cur()}</span></div>
+    ${Object.keys(byClaim).map(cid=>{
+      const c=(S.claims||[]).find(x=>x.id===cid), d=c?dist(c.d):null;
+      return byClaim[cid].map(m=>`<div class="prow">
+        <span><div class="nm">${esc(c?c.sheetNo:'')}${d?` · ${esc(dName(d))}`:''}</div>
+        <div class="mt">${esc(t('claims.paidLine',{d:fmtShort(parseISO(m.dt)),no:m.invno}))}${m.partial?` · ${t('inv.partial')}`:''}</div></span>
+        <span class="vl">${money(m.amount)} ${cur()}</span></div>`).join('');
+    }).join('')}
+    ${p.unallocCount?`<div class="alert warn" style="margin:9px 0 0">${esc(t('inv.unalloc',{n:p.unallocCount,amt:money(p.unallocated)+' '+cur()}))}</div>`:''}
+  </div>
+  ${p.skipped.length?`<div class="impcard">
+    <div class="alert warn" style="margin:0 0 6px">${esc(t('inv.skipped',{n:p.skipped.length}))}</div>
+    ${p.skipped.slice(0,5).map(s=>`<div class="prow"><span class="nm">${esc(t('import.line',{n:s.line}))}</span>
+      <span class="mt" style="margin-inline-start:auto;text-align:end">${esc(t(s.code,s.arg?{v:s.arg}:{}))}</span></div>`).join('')}
+  </div>`:''}
+  <div class="btnrow" style="grid-template-columns:1fr 1fr">
+    <button class="btn ghost" data-inv-backmap="1">${t('import.backMap')}</button>
+    <button class="btn" data-inv-apply="1" ${p.matches.length?'':'disabled style="opacity:.45"'}>${t('inv.doImport')}</button>
+  </div>`;
+}
+function viewInvImport(){
+  return INVI.step===1?invPick():(INVI.step===2?invMap():invPreview());
+}
+
 function toast(msg){
   const t=document.getElementById('toast');
   t.textContent=msg; t.classList.add('show');
@@ -1901,7 +2463,10 @@ try{
   else if(v==='policies') route={name:'policies'};
   else if(v==='receipts') route={name:'receipts'};
   else if(v==='dists') route={name:'dists'};
+  else if(v==='claims') route={name:'claims'};
+  else if(v==='invimport') route={name:'invimport'};
 }catch(e){}
+ensureClaims();
 render();
 </script>
 </body>
