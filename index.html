@@ -218,6 +218,33 @@ body{
 .toast.show{opacity:1;transform:none}
 .demoflag{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:700;color:#92400e;background:#fef3c7;border:1px solid #fde68a;border-radius:8px;padding:3px 8px}
 
+/* ---------- movement chart ---------- */
+.chart{background:var(--card);border-radius:22px;padding:15px 14px 13px;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.9);margin-top:12px;position:relative;overflow:hidden}
+.chart:before{content:"";position:absolute;inset-inline-start:-50px;top:-70px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(18,165,148,.14),rgba(18,165,148,0) 70%)}
+.chead{display:flex;align-items:flex-start;gap:8px;position:relative}
+.chead .ct{font-size:13px;font-weight:800}
+.chead .cs{font-size:10.5px;color:var(--muted);font-weight:600;margin-top:2px}
+.rate{margin-inline-start:auto;font-size:10.5px;font-weight:800;color:#0f766e;background:#e6fbf6;border:1px solid #c7f0e7;border-radius:99px;padding:4px 9px;white-space:nowrap}
+.plot{position:relative;height:126px;margin:16px 0 0}
+.grid{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
+.grid i{display:block;height:1px;background:linear-gradient(to left,rgba(226,236,243,0) 0,rgba(226,236,243,.85) 10%,rgba(226,236,243,.85) 90%,rgba(226,236,243,0) 100%)}
+.bars{position:relative;z-index:2;display:flex;align-items:flex-end;justify-content:space-between;gap:7px;width:100%;height:100%}
+.m{flex:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.stack{width:100%;max-width:24px;height:100%;display:flex;flex-direction:column-reverse;justify-content:flex-start}
+.seg{width:100%;height:0;border-radius:5px;transition:height .7s cubic-bezier(.22,1,.36,1)}
+.seg.rec{background:linear-gradient(180deg,#19c2ae,#0b6b63);box-shadow:0 8px 14px -10px rgba(15,118,110,.95)}
+.seg.lost{background:linear-gradient(180deg,#fb7185,#be123c);margin-top:2px}
+.m.cur .seg.rec{background:linear-gradient(180deg,#2fe0c8,#0f766e);box-shadow:0 10px 18px -10px rgba(18,165,148,1)}
+.m.cur .stack{filter:drop-shadow(0 6px 10px rgba(18,165,148,.28))}
+.mlabel{font-size:9.5px;font-weight:700;color:#94a3b8;margin-top:8px;white-space:nowrap}
+.m.cur .mlabel{color:#0f766e}
+.legend{display:flex;gap:11px;flex-wrap:wrap;margin-top:11px}
+.legend span{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:700;color:#475569}
+.legend i{width:8px;height:8px;border-radius:3px;display:inline-block}
+.cfoot{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px dashed #eef2f7;font-size:10.5px;font-weight:700;color:#334155}
+.cfoot span+span:before{content:"·";color:#cbd5e1;margin-inline-end:6px}
+.cfoot b{font-weight:800}
+
 @media print{
   body{background:#fff}
   .topbar,.tabbar,.back,.btn,.btnrow,.note,.hero,.stats,.sec{display:none!important}
@@ -378,6 +405,87 @@ function render(){
     t.classList.toggle('on', t.dataset.go===map[route.name]);
   });
   bind();
+  if(route.name==='home') animateChart();
+}
+
+/* ============ movement chart: recovered vs lost per month ============ */
+const PAST = [ {rec:1850,lost:640}, {rec:2400,lost:520}, {rec:1600,lost:980}, {rec:3100,lost:410}, {rec:2750,lost:730} ];
+
+function months(){
+  const now=new Date();
+  const fmt=new Intl.DateTimeFormat('ar-EG',{month:'long'});
+  const out=[];
+  for(let i=5;i>=0;i--){
+    const d=new Date(now.getFullYear(), now.getMonth()-i, 1);
+    const past=PAST[5-i];
+    out.push({ label:fmt.format(d), cur:i===0,
+               rec: i===0 ? S.sheets.reduce((s,r)=>s+r.net,0) : past.rec,
+               lost: i===0 ? Object.values(group()).reduce((s,x)=>s+x.missedValue,0) : past.lost });
+  }
+  return out;
+}
+
+function chartCard(){
+  const ms=months();
+  const g=group();
+  const pot=Object.values(g).reduce((s,x)=>s+x.openValue,0);
+  const max=Math.max(...ms.map(m=>m.rec+m.lost))||1;
+  const totRec=ms.reduce((s,m)=>s+m.rec,0), totLost=ms.reduce((s,m)=>s+m.lost,0);
+  const rate=Math.round(totRec/Math.max(1,totRec+totLost)*100);
+  const cur=ms[ms.length-1];
+
+  return `
+  <div class="chart">
+    <div class="chead">
+      <div>
+        <div class="ct">حركة الفلوس</div>
+        <div class="cs">مسترجع مقابل ضايع — آخر 6 شهور</div>
+      </div>
+      <div class="rate"><span data-count="${rate}">0</span>% استرجاع</div>
+    </div>
+
+    <div class="plot">
+      <div class="grid"><i></i><i></i><i></i><i></i></div>
+      <div class="bars">
+        ${ms.map(m=>{
+          const h1=m.rec/max*100, h2=m.lost/max*100;
+          return `<div class="m${m.cur?' cur':''}">
+            <div class="stack">
+              <div class="seg rec" data-h="${h1.toFixed(1)}"></div>
+              <div class="seg lost" data-h="${h2.toFixed(1)}"></div>
+            </div>
+            <div class="mlabel">${m.label}</div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>
+
+    <div class="legend">
+      <span><i style="background:linear-gradient(180deg,#19c2ae,#0b6b63)"></i> استرجعت</span>
+      <span><i style="background:linear-gradient(180deg,#fb7185,#be123c)"></i> ضاع</span>
+      <span><i style="background:#e2e8f0"></i> لسه ممكن ${money(pot)} ج.م</span>
+    </div>
+
+    <div class="cfoot">
+      <span>${cur.label}: <b style="color:#0f766e">${money(cur.rec)}</b> مسترجع</span>
+      <span><b style="color:#be123c">${money(cur.lost)}</b> ضايع</span>
+      <span><b>${money(pot)}</b> لسه ممكن</span>
+    </div>
+  </div>`;
+}
+
+function animateChart(){
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const segs=[...document.querySelectorAll('.seg')];
+  if(reduce){ segs.forEach(s=>s.style.height=s.dataset.h+'%'); document.querySelectorAll('[data-count]').forEach(e=>e.textContent=e.dataset.count); return; }
+  requestAnimationFrame(()=>{
+    segs.forEach((s,i)=>{ s.style.transitionDelay=(i*26)+'ms'; s.style.height=s.dataset.h+'%'; });
+  });
+  document.querySelectorAll('[data-count]').forEach(el=>{
+    const target=+el.dataset.count, t0=performance.now(), dur=750;
+    const step=t=>{ const k=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-k,3); el.textContent=Math.round(target*e); if(k<1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  });
 }
 
 /* ============ views ============ */
@@ -416,6 +524,8 @@ function viewHome(g){
       <div class="v danger">${money(missedValue)} <span style="font-size:11px;font-weight:700;color:#64748b">ج.م</span></div>
     </div>
   </div>
+
+  ${chartCard()}
 
   <div class="sec"><h2>الأقرب الأول</h2><span>${withOpen.length} موزع</span></div>
   ${withOpen.map(x=>distCard(x)).join('') || emptyBox('مفيش حاجة جوه نافذة الإرجاع دلوقتي')}
