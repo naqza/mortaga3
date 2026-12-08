@@ -43,6 +43,10 @@ body{
   display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px;position:relative;overflow:hidden
 }
 .brandmark:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 45%)}
+.brandmark img,.sheet .hd .logo img{width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit}
+.sheet .hd .logo{overflow:hidden}
+.logoprev{width:52px;height:52px;border-radius:15px;flex:0 0 auto;display:grid;place-items:center;overflow:hidden;background:linear-gradient(150deg,#12a594,#0b6b63);color:#fff;font-weight:800;font-size:18px;box-shadow:0 8px 18px -7px rgba(15,118,110,.6)}
+.logoprev img{width:100%;height:100%;object-fit:cover;display:block}
 .topbar h1{font-size:17px;margin:0;font-weight:800;letter-spacing:-.2px}
 .topbar p{margin:2px 0 0;font-size:11.5px;color:var(--muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px}
 .iconbtn{margin-inline-start:auto;width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;box-shadow:0 4px 10px -6px rgba(16,24,40,.25)}
@@ -273,7 +277,8 @@ body{
   body{background:#fff}
   .topbar,.tabbar,.back,.btn,.btnrow,.note,.hero,.stats,.sec{display:none!important}
   .app{padding:0;max-width:none}
-  .sheet{box-shadow:none;border:0;padding:0}
+  .sheet{box-shadow:none;border:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .sheet .hd .logo{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .qtyin{border:0;background:none}
   .sheetcount .qhint{display:none}
 }
@@ -324,7 +329,7 @@ body{
 
 <script>
 /* ============ language ============ */
-const BUILD = '2026-12-08 02:41';
+const BUILD = '2026-12-08 02:49';
 let LANG = 'ar';
 try{ const v=localStorage.getItem('sb:lang'); if(v==='ar'||v==='en') LANG=v; }catch(e){}
 const isAr = () => LANG==='ar';
@@ -354,6 +359,8 @@ const DICT = {
     'sheet.note':'التأكيد بيخصم القيمة من المخزون ويسجل الإذن في سجل الأذونات، ويستنى مندوب {name}.',
     'sheet.signPh':'توقيع الصيدلي','sheet.signRep':'توقيع المندوب',
     'sheet.footer':'Stockback · إدارة إرجاع الأدوية قريبة الانتهاء',
+    'logo.title':'لوجو الصيدلية','logo.sub':'دلوقتي عليه لوجو تجريبي — اختار صورة من الموبايل عشان تبدله','logo.pick':'اختار صورة','logo.clear':'رجّع اللوجو التجريبي',
+    'toast.logoSaved':'تم حفظ اللوجو','toast.logoCleared':'تم مسح لوجوك — رجع اللوجو التجريبي','toast.logoFail':'مش عارف أقرا الصورة دي',
     'policies.intro':'دي الحاجة اللي مفيش حد بيعملها: كل موزع ليه نافذة وخصم مختلفين. عدّل الرقم وشوف المبالغ بتتغير فوراً.',
     'policies.days':'بيقبل الإرجاع قبل الانتهاء بـ (يوم)','policies.fee':'خصم الإرجاع (%)',
     'policies.note':'لو الموزع قالك "بنقبل الإرجاع قبل الانتهاء بـ 60 يوم" اكتب 60. التطبيق يحسب آخر يوم ويطلع الأذن.',
@@ -392,6 +399,8 @@ const DICT = {
     'sheet.note':'Confirming removes the value from stock and logs the sheet under Sheets. It waits for the {name} rep.',
     'sheet.signPh':'Pharmacist','sheet.signRep':'Rep',
     'sheet.footer':'Stockback · near-expiry returns management',
+    'logo.title':'Pharmacy logo','logo.sub':'Sample logo is on — pick an image from the phone to swap it','logo.pick':'Choose image','logo.clear':'Use the sample logo',
+    'toast.logoSaved':'Logo saved','toast.logoCleared':'Your logo removed — back to the sample logo','toast.logoFail':"Couldn't read that image",
     'policies.intro':'The part nobody sells: every distributor has its own window and fee. Change a number and the money moves.',
     'policies.days':'Accepts returns before expiry (days)','policies.fee':'Return fee (%)',
     'policies.note':'If the rep says "we take returns 60 days before expiry", type 60. The app works out the last day and builds the sheet.',
@@ -422,6 +431,15 @@ function applyLang(){
 
 /* ============ sample data ============ */
 const PHARMACY = { ar:'صيدلية أشرف جلال — النهضة', en:'Ashraf Galal Pharmacy — Al Nahda' };
+/* built-in sample pharmacy mark: a capsule, white on the teal badge, legible at 40px */
+const DEFAULT_LOGO = 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
+  +'<g transform="rotate(-45 32 32)">'
+  +'<rect x="21" y="10" width="22" height="44" rx="11" fill="#ffffff"/>'
+  +'<path d="M32 10a11 11 0 0 0-11 11v11h22V21A11 11 0 0 0 32 10z" fill="#0b6b63" opacity=".22"/>'
+  +'<path d="M21.6 32h20.8" stroke="#0b6b63" stroke-width="2.6" stroke-linecap="round"/>'
+  +'</g></svg>');
+const logoImg = () => S.logo || DEFAULT_LOGO;
 const pharmName = () => PHARMACY[LANG];
 
 const DISTS = [
@@ -546,6 +564,8 @@ function applyStatic(){
   document.title = 'Stockback — ' + (isAr() ? 'مواعيد إرجاع الموزعين' : 'Distributor return windows');
   document.querySelectorAll('[data-t]').forEach(el=>{ el.textContent = t(el.dataset.t); });
   const pn=document.getElementById('pharmacyName'); if(pn) pn.textContent = pharmName();
+  const bm=document.querySelector('.brandmark');
+  if(bm) bm.innerHTML = '<img src="'+logoImg()+'" alt="">';
   document.querySelectorAll('.langswitch button').forEach(b=>b.classList.toggle('on', b.dataset.lang===LANG));
 }
 
@@ -857,7 +877,7 @@ function sheetDoc(d, p, items, no, dateObj, live){
   return `
   <div class="sheet"${live?` data-live="1" data-fee="${p.fee}"`:``}>
     <div class="hd">
-      <div class="logo" style="background:linear-gradient(150deg,#12a594,#0b6b63)">S</div>
+      <div class="logo" style="background:linear-gradient(150deg,#12a594,#0b6b63)"><img src="${logoImg()}" alt=""></div>
       <div>
         <h3>${t('sheet.title')}</h3>
         <div class="no">${t('sheet.no',{no})}</div>
@@ -965,6 +985,20 @@ function viewPolicies(g){
   return `
   <div class="sec"><h2>${t('sec.policies')}</h2><span>${isAr()?'تتحفظ لوحدها':'saved automatically'}</span></div>
   <p class="note" style="margin:0 2px 12px">${t('policies.intro')}</p>
+  <div class="polrow">
+    <div class="top">
+      <div class="logoprev"><img src="${logoImg()}" alt=""></div>
+      <div>
+        <div style="font-size:13px;font-weight:800">${t('logo.title')}</div>
+        <div style="font-size:10.5px;color:#64748b;font-weight:600">${t('logo.sub')}</div>
+      </div>
+    </div>
+    <div class="btnrow" style="margin-top:10px">
+      <button class="btn ghost" data-logo-pick="1">${t('logo.pick')}</button>
+      ${S.logo?`<button class="btn ghost" data-logo-clear="1">${t('logo.clear')}</button>`:''}
+    </div>
+    <input type="file" accept="image/*" id="logoInput" hidden>
+  </div>
   ${DISTS.map(d=>{
     const p=pol(d);
     return `
@@ -1032,6 +1066,10 @@ function bind(){
     };
     inp.onblur=()=>{ if(inp.onchange) inp.onchange(); };
   });
+  const logoInput=document.getElementById('logoInput');
+  document.querySelectorAll('[data-logo-pick]').forEach(b=>b.onclick=()=>{ if(logoInput) logoInput.click(); });
+  if(logoInput) logoInput.onchange=()=>{ const f=logoInput.files&&logoInput.files[0]; if(f) readLogo(f); };
+  document.querySelectorAll('[data-logo-clear]').forEach(b=>b.onclick=()=>{ delete S.logo; save(); toast(t('toast.logoCleared')); render(); });
   document.querySelectorAll('[data-pol]').forEach(inp=>inp.onchange=()=>{
     const id=inp.dataset.pol, k=inp.dataset.k;
     const val=Math.max(0,Math.min(k==='fee'?100:365, parseInt(inp.value||'0',10)||0));
@@ -1039,6 +1077,26 @@ function bind(){
     toast(k==='days'?t('toast.savedDays',{n:val}):t('toast.savedFee',{p:val}));
     render();
   });
+}
+
+function readLogo(file){
+  const fr=new FileReader();
+  fr.onload=()=>{
+    const img=new Image();
+    img.onload=()=>{
+      try{
+        const N=256, c=document.createElement('canvas'); c.width=N; c.height=N;
+        const ctx=c.getContext('2d');
+        const side=Math.min(img.width,img.height);
+        ctx.drawImage(img,(img.width-side)/2,(img.height-side)/2,side,side,0,0,N,N);
+        S.logo=c.toDataURL('image/jpeg',0.86); save(); toast(t('toast.logoSaved')); render();
+      }catch(e){ toast(t('toast.logoFail')); }
+    };
+    img.onerror=()=>toast(t('toast.logoFail'));
+    img.src=fr.result;
+  };
+  fr.onerror=()=>toast(t('toast.logoFail'));
+  fr.readAsDataURL(file);
 }
 
 function recalcSheet(){
