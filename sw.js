@@ -1,5 +1,5 @@
 /* Stockback — network-first for the app document so an installed copy always gets the current build */
-const CACHE = 'stockback-2026-12-08-0345';
+const CACHE = 'stockback-2026-12-08-0405';
 
 self.addEventListener('install', () => self.skipWaiting());
 

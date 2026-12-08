@@ -384,7 +384,7 @@ body{
 
 <script>
 /* ============ language ============ */
-const BUILD = '2026-12-08 03:45';
+const BUILD = '2026-12-08 04:05';
 let LANG = 'ar';
 try{ const v=localStorage.getItem('sb:lang'); if(v==='ar'||v==='en') LANG=v; }catch(e){}
 const isAr = () => LANG==='ar';
@@ -444,7 +444,7 @@ const DICT = {
     'import.optional':'اختياري','import.none':'— مش موجود —','import.missing':'ناقص: {f}',
     'import.saveProfile':'احفظ التعيين ده','import.profileName':'اسم الـPOS (مثلاً: فارما لينك)','import.save':'حفظ',
     'import.back':'رجوع','import.preview':'مراجعة البيانات','import.backMap':'تعديل الأعمدة','import.doImport':'استورد وابني القائمة',
-    'import.ready':'قرينا {n} صنف جاهزين للاستيراد','import.totalValue':'قيمة البضاعة','import.qtyLine':'{q} علبة',
+    'import.ready':'قرينا {n} صنف جاهز للاستيراد','import.ready1':'قرينا صنف واحد جاهز للاستيراد','import.totalValue':'قيمة البضاعة','import.qtyLine':'{q} علبة',
     'import.newDist':'موزع جديد — نافذة 90 يوم (تقدر تعدّلها)','import.window':'نافذة {n} يوم',
     'import.previewTitle':'أول صفوف من الملف','import.more':'و {n} صف كمان','import.skipped':'{n} صف اتخطى','import.line':'صف {n}',
     'import.e.name':'مفيش اسم صنف','import.e.date':'تاريخ مش مفهوم: {v}','import.e.qty':'الكمية صفر أو مش رقم','import.e.cost':'السعر مش رقم','import.e.sup':'مفيش اسم موزع',
@@ -511,7 +511,7 @@ const DICT = {
     'import.optional':'optional','import.none':'— not in file —','import.missing':'Missing: {f}',
     'import.saveProfile':'Save this mapping','import.profileName':'POS name (e.g. PharmaLink)','import.save':'Save',
     'import.back':'Back','import.preview':'Preview the rows','import.backMap':'Edit columns','import.doImport':'Import and build the list',
-    'import.ready':'{n} items ready to import','import.totalValue':'Stock value','import.qtyLine':'{q} boxes',
+    'import.ready':'{n} items ready to import','import.ready1':'1 item ready to import','import.totalValue':'Stock value','import.qtyLine':'{q} boxes',
     'import.newDist':'New distributor — 90-day window (you can change it)','import.window':'{n}-day window',
     'import.previewTitle':'First rows from the file','import.more':'and {n} more rows','import.skipped':'{n} rows skipped','import.line':'row {n}',
     'import.e.name':'no item name','import.e.date':'unreadable date: {v}','import.e.qty':'quantity is zero or not a number','import.e.cost':'cost is not a number','import.e.sup':'no supplier name',
@@ -1836,7 +1836,7 @@ function impPreview(){
   const shown=rows.slice(0,6);
   return `
   <div class="impcard">
-    <div class="alert ok" style="margin:0">${esc(t('import.ready',{n:rows.length}))}</div>
+    <div class="alert ok" style="margin:0">${esc(rows.length===1 ? t('import.ready1') : t('import.ready',{n:rows.length}))}</div>
     <div style="margin-top:6px">
       <div class="prow"><span><div class="nm">${t('import.totalValue')}</div><div class="mt">${esc(t('import.qtyLine',{q:qty}))}</div></span>
         <span class="vl">${money(total)} <span style="font-size:10px;color:#64748b">${cur()}</span></span></div>
