@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b3b3a">
+<title>مرتجع — مواعيد إرجاع الموزعين</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#eef2f7;--card:#fff;--ink:#0c1b2a;--muted:#64748b;--line:#e6ecf3;
+  --brand:#0f766e;--brand-2:#12a594;--deep:#0b3b3a;
+  --ok:#0f9d58;--warn:#f59e0b;--danger:#e11d48;
+  --shadow:0 10px 24px -8px rgba(16,24,40,.14),0 2px 6px rgba(16,24,40,.05);
+  --radius:20px;
+}
+html,body{margin:0;padding:0;-webkit-text-size-adjust:100%}
+body{
+  font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+  background:
+    radial-gradient(900px 420px at 100% -10%,#d9f2ee 0%,rgba(217,242,238,0) 60%),
+    radial-gradient(700px 380px at 0% 0%,#e2eaf7 0%,rgba(226,234,247,0) 55%),
+    var(--bg);
+  color:var(--ink);min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+.app{max-width:480px;margin:0 auto;padding:0 16px calc(96px + env(safe-area-inset-bottom));position:relative}
+
+/* ---------- top bar ---------- */
+.topbar{display:flex;align-items:center;gap:12px;padding:18px 2px 10px}
+.brandmark{
+  width:42px;height:42px;border-radius:14px;flex:0 0 auto;
+  background:linear-gradient(150deg,#12a594,#0b6b63);
+  box-shadow:0 8px 18px -6px rgba(15,118,110,.65),inset 0 1px 0 rgba(255,255,255,.35);
+  display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px;position:relative;overflow:hidden
+}
+.brandmark:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 45%)}
+.topbar h1{font-size:17px;margin:0;font-weight:800;letter-spacing:-.2px}
+.topbar p{margin:2px 0 0;font-size:11.5px;color:var(--muted);font-weight:600}
+.iconbtn{margin-inline-start:auto;width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;box-shadow:0 4px 10px -6px rgba(16,24,40,.25)}
+.iconbtn svg{width:17px;height:17px;stroke:#334155;fill:none;stroke-width:1.7}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;overflow:hidden;border-radius:26px;padding:20px 20px 18px;color:#fff;
+  background:linear-gradient(150deg,#0a3a39 0%,#0f766e 52%,#14a89a 100%);
+  box-shadow:0 20px 40px -18px rgba(11,59,58,.85),inset 0 1px 0 rgba(255,255,255,.28);
+}
+.hero:before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;top:-120px;left:-70px;
+  background:radial-gradient(circle,rgba(255,255,255,.30),rgba(255,255,255,0) 65%)}
+.hero:after{content:"";position:absolute;inset:auto -30px -60px auto;width:180px;height:180px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.18),rgba(255,255,255,0) 70%)}
+.hero .lbl{font-size:12.5px;font-weight:600;opacity:.88;display:flex;align-items:center;gap:6px;position:relative}
+.hero .amount{font-size:38px;font-weight:800;letter-spacing:-1px;margin:4px 0 2px;position:relative;font-feature-settings:"tnum"}
+.hero .amount small{font-size:15px;font-weight:700;opacity:.85;margin-inline-start:4px}
+.hero .sub{font-size:12.5px;opacity:.9;position:relative;font-weight:600}
+.hero .cta{
+  position:relative;margin-top:16px;display:flex;gap:8px;
+}
+.hero .cta button{
+  flex:1;border:0;border-radius:14px;padding:12px;font-family:inherit;font-weight:700;font-size:13px;
+  background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.28);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25);backdrop-filter:blur(4px)
+}
+.hero .cta button.primary{background:#fff;color:#0b3b3a;border-color:#fff;box-shadow:0 8px 18px -10px rgba(0,0,0,.6)}
+.hero .cta button:active{transform:translateY(1px)}
+
+/* ---------- stat chips ---------- */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.stat{background:var(--card);border-radius:16px;padding:12px 13px;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.9)}
+.stat .k{font-size:11px;color:var(--muted);font-weight:700;display:flex;align-items:center;gap:5px}
+.stat .v{font-size:17px;font-weight:800;margin-top:3px;font-feature-settings:"tnum"}
+.stat .v.danger{color:var(--danger)}
+.stat .v.warn{color:#b45309}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block}
+
+/* ---------- sections ---------- */
+.sec{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 10px}
+.sec h2{font-size:14px;margin:0;font-weight:800}
+.sec span{font-size:11.5px;color:var(--muted);font-weight:600}
+
+/* ---------- distributor card ---------- */
+.dcard{
+  background:var(--card);border-radius:var(--radius);padding:14px;margin-bottom:11px;
+  box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.9);position:relative;overflow:hidden;
+  transition:transform .15s ease, box-shadow .15s ease
+}
+.dcard:active{transform:translateY(1px)}
+.dcard .row{display:flex;align-items:center;gap:11px}
+.logo{
+  width:42px;height:42px;border-radius:13px;flex:0 0 auto;display:grid;place-items:center;color:#fff;
+  font-weight:800;font-size:15px;box-shadow:0 6px 14px -7px rgba(16,24,40,.55),inset 0 1px 0 rgba(255,255,255,.35)
+}
+.dcard .name{font-size:13.5px;font-weight:800;line-height:1.25}
+.dcard .meta{font-size:11px;color:var(--muted);font-weight:600;margin-top:2px}
+.dcard .amt{font-size:16px;font-weight:800;margin-inline-start:auto;text-align:left;font-feature-settings:"tnum"}
+.dcard .amt small{display:block;font-size:10px;color:var(--muted);font-weight:700;margin-top:1px}
+.bar{height:6px;border-radius:99px;background:#eef2f7;margin:12px 0 0;overflow:hidden}
+.bar i{display:none}
+.pill{
+  display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:800;padding:4px 9px;border-radius:99px
+}
+.pill.red{background:#fee2e6;color:#9f1239}
+.pill.amber{background:#fef3c7;color:#92400e}
+.pill.green{background:#dcfce7;color:#166534}
+.pill.grey{background:#eef2f7;color:#475569}
+.dcard .foot{display:flex;align-items:center;gap:8px;margin-top:11px}
+.dcard .foot .go{
+  margin-inline-start:auto;border:0;border-radius:12px;padding:9px 14px;font-family:inherit;font-weight:800;font-size:12px;
+  background:linear-gradient(160deg,#12a594,#0b6b63);color:#fff;box-shadow:0 8px 16px -9px rgba(15,118,110,.9),inset 0 1px 0 rgba(255,255,255,.3)
+}
+.dcard .foot .go:active{transform:translateY(1px)}
+.dcard .foot .ghost{
+  border:1px solid var(--line);background:#fff;border-radius:12px;padding:9px 12px;font-family:inherit;
+  font-weight:700;font-size:12px;color:#334155
+}
+.done-tag{position:absolute;inset-inline-start:0;top:14px;background:#0f9d58;color:#fff;font-size:10px;font-weight:800;padding:3px 10px 3px 12px;border-radius:0 99px 99px 0}
+
+/* ---------- detail ---------- */
+.back{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#0f766e;background:none;border:0;padding:6px 0;font-family:inherit}
+.back svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2}
+.policy{background:var(--card);border-radius:16px;padding:13px;box-shadow:var(--shadow);margin-bottom:12px}
+.policy .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.chip{font-size:10.5px;font-weight:700;background:#f1f5f9;color:#334155;border-radius:9px;padding:5px 9px;border:1px solid #e8eef5}
+.chip b{color:#0f766e}
+.item{background:var(--card);border-radius:16px;padding:12px 13px;box-shadow:var(--shadow);margin-bottom:9px}
+.item .l1{display:flex;align-items:flex-start;gap:8px}
+.item .nm{font-size:13px;font-weight:800}
+.item .fm{font-size:11px;color:var(--muted);font-weight:600;margin-top:2px}
+.item .pr{font-size:13px;font-weight:800;margin-inline-start:auto;white-space:nowrap;font-feature-settings:"tnum"}
+.item .l2{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px;align-items:center}
+.item .tiny{font-size:10.5px;color:var(--muted);font-weight:600}
+
+/* ---------- sheet ---------- */
+.sheet{
+  background:#fff;border-radius:18px;padding:18px;box-shadow:0 18px 36px -20px rgba(16,24,40,.5),0 1px 0 #fff inset;
+  border:1px solid #eef2f7;position:relative;overflow:hidden
+}
+.sheet .hd{display:flex;align-items:flex-start;gap:10px;border-bottom:2px dashed #e6ecf3;padding-bottom:12px}
+.sheet .hd h3{margin:0;font-size:15px;font-weight:800}
+.sheet .hd .no{font-size:11px;color:var(--muted);font-weight:700;margin-top:3px}
+.sheet .hd .stamp{
+  margin-inline-start:auto;font-size:10px;font-weight:800;color:#0f766e;background:#dcf6f1;border:1px dashed #7fd3c8;
+  border-radius:8px;padding:5px 8px;transform:rotate(-3deg)
+}
+.kv{display:flex;justify-content:space-between;font-size:11.5px;padding:7px 0;border-bottom:1px solid #f4f7fa}
+.kv span:first-child{color:var(--muted);font-weight:600}
+.kv span:last-child{font-weight:800}
+.tbl{width:100%;border-collapse:collapse;margin-top:10px;font-size:11px;table-layout:fixed}
+.tbl th{text-align:right;color:var(--muted);font-weight:700;font-size:10px;padding:6px 4px;border-bottom:1px solid #eef2f7}
+.tbl td{padding:7px 4px;border-bottom:1px solid #f6f8fb;font-weight:600;overflow-wrap:anywhere}
+.tbl col.c1{width:46%}.tbl col.c2{width:19%}.tbl col.c3{width:12%}.tbl col.c4{width:23%}
+.tbl td.n{font-feature-settings:"tnum";white-space:nowrap}
+.tot{margin-top:12px;background:#f6fbfa;border:1px solid #dff1ee;border-radius:12px;padding:11px 12px}
+.tot .r{display:flex;justify-content:space-between;font-size:11.5px;padding:3px 0;color:#334155;font-weight:600}
+.tot .r.big{font-size:14px;font-weight:800;color:#0b3b3a;border-top:1px dashed #cfe8e3;margin-top:6px;padding-top:8px}
+.barcode{display:flex;gap:2px;align-items:flex-end;height:34px;margin-top:14px;justify-content:center;opacity:.75}
+.barcode i{display:block;width:2px;background:#0c1b2a;border-radius:1px}
+.sign{display:flex;gap:10px;margin-top:16px}
+.sign div{flex:1;text-align:center;font-size:10px;color:var(--muted);font-weight:700}
+.sign div:before{content:"";display:block;height:1px;background:#cbd5e1;margin-bottom:26px}
+
+/* ---------- buttons ---------- */
+.btn{
+  width:100%;border:0;border-radius:15px;padding:15px;font-family:inherit;font-weight:800;font-size:14px;color:#fff;
+  background:linear-gradient(160deg,#12a594,#0b6b63);
+  box-shadow:0 14px 26px -14px rgba(15,118,110,.95),inset 0 1px 0 rgba(255,255,255,.28);
+  display:flex;align-items:center;justify-content:center;gap:8px
+}
+.btn:active{transform:translateY(1px)}
+.btn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.9}
+.btn.ghost{background:#fff;color:#0f766e;border:1px solid #cfe8e3;box-shadow:0 6px 14px -10px rgba(16,24,40,.4)}
+.btnrow{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:11px}
+.note{font-size:11px;color:var(--muted);line-height:1.7;margin:10px 2px 0;font-weight:600}
+
+/* ---------- policies ---------- */
+.polrow{background:var(--card);border-radius:16px;padding:13px;box-shadow:var(--shadow);margin-bottom:10px}
+.polrow .top{display:flex;align-items:center;gap:10px}
+.polrow label{font-size:10.5px;color:var(--muted);font-weight:700;display:block;margin-bottom:4px}
+.polrow input{
+  width:100%;border:1px solid var(--line);border-radius:11px;padding:9px 10px;font-family:inherit;font-size:13px;
+  font-weight:800;color:var(--ink);background:#fbfcfe;font-feature-settings:"tnum"
+}
+.polrow .grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+
+/* ---------- receipts ---------- */
+.rcard{background:var(--card);border-radius:16px;padding:13px;box-shadow:var(--shadow);margin-bottom:9px;display:flex;align-items:center;gap:11px}
+.rcard .ic{width:36px;height:36px;border-radius:11px;background:#e9fbf6;display:grid;place-items:center;flex:0 0 auto}
+.rcard .ic svg{width:16px;height:16px;stroke:#0f766e;fill:none;stroke-width:1.8}
+
+/* ---------- tabs ---------- */
+.tabbar{
+  position:fixed;inset-inline:0;bottom:0;z-index:40;display:flex;justify-content:center;
+  padding:8px 12px calc(8px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,rgba(238,242,247,0) 0%,rgba(238,242,247,.9) 40%,#eef2f7 100%)
+}
+.tabbar .inner{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:2px;width:100%;max-width:456px;background:rgba(255,255,255,.92);
+  border:1px solid rgba(226,236,243,.9);border-radius:20px;padding:6px;box-shadow:0 16px 30px -18px rgba(16,24,40,.5);
+  backdrop-filter:blur(10px)
+}
+.tab{border:0;background:none;font-family:inherit;display:grid;justify-items:center;gap:3px;padding:6px 2px;border-radius:14px;color:#94a3b8;font-size:9.5px;font-weight:800}
+.tab svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8}
+.tab.on{color:#0f766e;background:#ecfdf9}
+
+.empty{text-align:center;padding:34px 20px;color:var(--muted);font-size:12.5px;font-weight:600;line-height:1.8}
+.toast{
+  position:fixed;inset-inline:0;bottom:96px;margin:auto;width:max-content;max-width:88%;background:#0c1b2a;color:#fff;
+  font-size:12px;font-weight:700;padding:11px 16px;border-radius:12px;box-shadow:0 12px 24px -12px #000;opacity:0;
+  transform:translateY(8px);transition:.22s;pointer-events:none;z-index:60
+}
+.toast.show{opacity:1;transform:none}
+.demoflag{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:700;color:#92400e;background:#fef3c7;border:1px solid #fde68a;border-radius:8px;padding:3px 8px}
+
+@media print{
+  body{background:#fff}
+  .topbar,.tabbar,.back,.btn,.btnrow,.note,.hero,.stats,.sec{display:none!important}
+  .app{padding:0;max-width:none}
+  .sheet{box-shadow:none;border:0;padding:0}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brandmark">م</div>
+    <div>
+      <h1>مرتجع</h1>
+      <p>صيدلية النور • المهندسين</p>
+    </div>
+    <div class="iconbtn" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-6 6v3.5L4.5 16h15L18 12.5V9a6 6 0 0 0-6-6Z"/><path d="M9.5 19a2.5 2.5 0 0 0 5 0"/></svg>
+    </div>
+  </header>
+
+  <main id="view"></main>
+</div>
+
+<nav class="tabbar">
+  <div class="inner">
+    <button class="tab on" data-go="home">
+      <svg viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20H4z"/><path d="M9.5 20v-5h5v5"/></svg>
+      الرئيسية
+    </button>
+    <button class="tab" data-go="dists">
+      <svg viewBox="0 0 24 24"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="6.5" cy="18" r="1.6"/><circle cx="17.5" cy="18" r="1.6"/></svg>
+      الموزعين
+    </button>
+    <button class="tab" data-go="receipts">
+      <svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>
+      الأذونات
+    </button>
+    <button class="tab" data-go="policies">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2 2 2 0 1 1-4 0 1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 4.6 15a2 2 0 1 1 0-4 1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 11.5 4a2 2 0 1 1 4 0 1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 22 11a2 2 0 1 1 0 4 1.7 1.7 0 0 0-2.6 0Z"/></svg>
+      السياسات
+    </button>
+  </div>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============ sample data (بيانات تجريبية) ============ */
+const PHARMACY = 'صيدلية النور — المهندسين';
+
+const DISTS = [
+  { id:'ibnsina', ini:'I', name:'ابن سينا فارما', short:'ابن سينا', days:90, fee:0,
+    credit:'رصيد على الفاتورة الجاية', collect:'بياخدوا من الفرع', c1:'#0e7490', c2:'#155e75' },
+  { id:'ucp', ini:'U', name:'المتحدة للصيدلة (UCP)', short:'المتحدة', days:60, fee:5,
+    credit:'رصيد على الفاتورة الجاية', collect:'إحنا بنوصّل للمخزن', c1:'#7c3aed', c2:'#5b21b6' },
+  { id:'multi', ini:'M', name:'ملتي فارما', short:'ملتي', days:120, fee:0,
+    credit:'رصيد على الفاتورة الجاية', collect:'بياخدوا من الفرع', c1:'#c2410c', c2:'#9a3412' },
+  { id:'eva', ini:'E', name:'إيفا فارما', short:'إيفا', days:90, fee:3,
+    credit:'رصيد على الفاتورة الجاية', collect:'بياخدوا من الفرع', c1:'#be123c', c2:'#881337' },
+  { id:'alex', ini:'A', name:'الإسكندرية فارما', short:'الإسكندرية', days:45, fee:10,
+    credit:'رصيد على الفاتورة الجاية', collect:'إحنا بنوصّل للمخزن', c1:'#0369a1', c2:'#075985' }
+];
+
+/* daysLeftToExpiry: days until the batch expires (relative so the demo never goes stale) */
+const ITEMS = [
+  { id:'i1', d:'ibnsina', name:'أوجمنتين 1 جم', form:'14 قرص', batch:'AG2140', qty:6,  price:195, exp:92  },
+  { id:'i2', d:'ibnsina', name:'كونكور 5 مجم',  form:'30 قرص', batch:'CN7712', qty:9,  price:78,  exp:95  },
+  { id:'i3', d:'ibnsina', name:'نيكسيوم 40 مجم', form:'14 قرص', batch:'NX3390', qty:4,  price:210, exp:120 },
+  { id:'i4', d:'ucp',     name:'جلوكوفاج 850',   form:'30 قرص', batch:'GL5521', qty:12, price:60,  exp:63  },
+  { id:'i5', d:'ucp',     name:'فولتارين إيمولجيل', form:'50 جم', batch:'VL7714', qty:8, price:105, exp:90  },
+  { id:'i6', d:'multi',   name:'زيرتك 10 مجم',   form:'10 أقراص', batch:'ZR1188', qty:10, price:45, exp:125 },
+  { id:'i7', d:'multi',   name:'أموكسيل 500',    form:'12 كبسولة', batch:'AM9032', qty:7, price:90, exp:100 },
+  { id:'i8', d:'eva',     name:'بانادول إكسترا', form:'24 قرص', batch:'PN4402', qty:15, price:55,  exp:91  },
+  { id:'i9', d:'eva',     name:'فيتامين د 5000', form:'30 كبسولة', batch:'VD2210', qty:5, price:130, exp:150 },
+  { id:'i10',d:'alex',    name:'تافانيك 500',    form:'7 أقراص', batch:'TV6615', qty:6, price:145, exp:40  }
+];
+
+/* ============ state ============ */
+const KEY='mortaga3:v1';
+let S = { policies:{}, returned:{}, sheets:[] };
+try{ const raw=localStorage.getItem(KEY); if(raw) S=Object.assign(S,JSON.parse(raw)); }catch(e){}
+
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+function pol(d){ return Object.assign({days:d.days,fee:d.fee,credit:d.credit,collect:d.collect}, S.policies[d.id]||{}); }
+function dist(id){ return DISTS.find(x=>x.id===id); }
+
+/* ============ date helpers ============ */
+const DAY=86400000;
+const today = (()=>{ const t=new Date(); return new Date(t.getFullYear(),t.getMonth(),t.getDate()); })();
+function addDays(dt,n){ return new Date(dt.getTime()+n*DAY); }
+function fmtDate(dt){ return new Intl.DateTimeFormat('ar-EG-u-nu-latn',{weekday:'long',day:'numeric',month:'long'}).format(dt); }
+function fmtShort(dt){ return new Intl.DateTimeFormat('ar-EG-u-nu-latn',{day:'numeric',month:'short'}).format(dt); }
+function money(n){ return new Intl.NumberFormat('en-US').format(Math.round(n)); }
+
+function itemView(it){
+  const p = pol(dist(it.d));
+  const expDate = addDays(today, it.exp);
+  const deadline = addDays(expDate, -p.days);
+  const left = it.exp - p.days;              // days left inside the return window
+  const value = it.qty * it.price;
+  const returned = !!S.returned[it.id];
+  return { ...it, expDate, deadline, left, value, returned, policyDays:p.days, fee:p.fee,
+           state: returned ? 'returned' : (left >= 0 ? 'open' : 'missed') };
+}
+const views = () => ITEMS.map(itemView);
+
+function group(){
+  const out = {};
+  DISTS.forEach(d=>{
+    const items = views().filter(v=>v.d===d.id);
+    const open = items.filter(v=>v.state==='open');
+    const missed = items.filter(v=>v.state==='missed');
+    const returned = items.filter(v=>v.state==='returned');
+    const openValue = open.reduce((s,v)=>s+v.value,0);
+    const missedValue = missed.reduce((s,v)=>s+v.value,0);
+    const next = open.slice().sort((a,b)=>a.left-b.left)[0];
+    out[d.id] = { d, items, open, missed, returned, openValue, missedValue, next,
+                  fee: pol(d).fee };
+  });
+  return out;
+}
+
+function urgency(left){
+  if(left<=2) return 'red';
+  if(left<=7) return 'amber';
+  return 'green';
+}
+function leftText(left){
+  if(left===0) return 'آخر يوم النهاردة';
+  if(left===1) return 'باقي يوم';
+  if(left===2) return 'باقي يومين';
+  if(left<=10) return 'باقي '+left+' أيام';
+  return 'باقي '+left+' يوم';
+}
+function missedText(left){
+  const n=Math.abs(left);
+  if(n===1) return 'فاتت من يوم';
+  if(n<=10) return 'فاتت من '+n+' أيام';
+  return 'فاتت من '+n+' يوم';
+}
+function pl(n, one, few, many){ return n===1?one : (n>=2&&n<=10?n+' '+few : n+' '+many); }
+
+/* ============ router ============ */
+let route = {name:'home'};
+function go(name, arg){ route={name,arg}; window.scrollTo({top:0,behavior:'instant'}); render(); }
+function render(){
+  const v=document.getElementById('view');
+  const g=group();
+  if(route.name==='home')      v.innerHTML=viewHome(g);
+  else if(route.name==='dists')v.innerHTML=viewDists(g);
+  else if(route.name==='dist') v.innerHTML=viewDist(g[route.arg]);
+  else if(route.name==='sheet')v.innerHTML=viewSheet(route.arg);
+  else if(route.name==='policies')v.innerHTML=viewPolicies(g);
+  else if(route.name==='receipts')v.innerHTML=viewReceipts();
+  document.querySelectorAll('.tab').forEach(t=>{
+    const map={home:'home',dists:'dists',dist:'dists',receipts:'receipts',policies:'policies',sheet:'receipts'};
+    t.classList.toggle('on', t.dataset.go===map[route.name]);
+  });
+  bind();
+}
+
+/* ============ views ============ */
+function viewHome(g){
+  const list = Object.values(g);
+  const openValue = list.reduce((s,x)=>s+x.openValue,0);
+  const missedValue = list.reduce((s,x)=>s+x.missedValue,0);
+  const openItems = list.reduce((s,x)=>s+ x.open.length,0);
+  const soon = views().filter(v=>v.state==='open' && v.left<=7).reduce((s,v)=>s+v.value,0);
+  const withOpen = list.filter(x=>x.open.length).sort((a,b)=>{
+    const an=a.next?a.next.left:999, bn=b.next?b.next.left:999; return an-bn;
+  });
+  const next = withOpen[0] && withOpen[0].next;
+
+  return `
+  <section class="hero">
+    <div class="lbl">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 7h15a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 7l12-3v3"/><circle cx="16.5" cy="13" r="1.2"/></svg>
+      فلوس لسه جوه نافذة الإرجاع
+    </div>
+    <div class="amount">${money(openValue)}<small>ج.م</small></div>
+    <div class="sub">${withOpen.length===1?'موزع واحد':withOpen.length+' موزعين'} • ${pl(openItems,'صنف واحد','أصناف','صنف')}${next?` • أقرب موعد ${fmtDate(next.deadline)}`:''}</div>
+    <div class="cta">
+      <button class="primary" data-go="dists">ابدأ إرجاع</button>
+      <button data-go="policies">سياسات الموزعين</button>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="k"><span class="dot" style="background:#f59e0b"></span> هيتوه خلال ٧ أيام</div>
+      <div class="v warn">${money(soon)} <span style="font-size:11px;font-weight:700;color:#64748b">ج.م</span></div>
+    </div>
+    <div class="stat">
+      <div class="k"><span class="dot" style="background:#e11d48"></span> فاتت نافذته</div>
+      <div class="v danger">${money(missedValue)} <span style="font-size:11px;font-weight:700;color:#64748b">ج.م</span></div>
+    </div>
+  </div>
+
+  <div class="sec"><h2>الأقرب الأول</h2><span>${withOpen.length} موزع</span></div>
+  ${withOpen.map(x=>distCard(x)).join('') || emptyBox('مفيش حاجة جوه نافذة الإرجاع دلوقتي')}
+
+  ${list.some(x=>x.missed.length)?`
+    <div class="sec"><h2>فاتت النافذة</h2><span>خسارة</span></div>
+    ${list.filter(x=>x.missed.length).map(x=>missedCard(x)).join('')}
+  `:''}
+
+  <p class="note">الأرقام دي محسوبة من سياسة كل موزع: كام يوم قبل الانتهاء بيقبل الإرجاع، والخصم، ومين بياخد البضاعة. <span class="demoflag">بيانات تجريبية</span></p>
+  `;
+}
+
+function distCard(x){
+  const n=x.next;
+  const pct=Math.max(7,Math.min(100, Math.round((n.left/Math.max(1,pol(x.d).days))*100)));
+  const col = n.left<=2?'#e11d48':n.left<=7?'#f59e0b':'#12a594';
+  return `
+  <div class="dcard" data-open="${x.d.id}">
+    ${x.returned.length?`<span class="done-tag">تم الإرجاع</span>`:''}
+    <div class="row">
+      <div class="logo" style="background:linear-gradient(150deg,${x.d.c1},${x.d.c2})">${x.d.ini}</div>
+      <div>
+        <div class="name">${x.d.name}</div>
+        <div class="meta">${pl(x.open.length,'صنف واحد','أصناف','صنف')} • آخر موعد ${fmtDate(n.deadline)}</div>
+      </div>
+      <div class="amt">${money(x.openValue)}<small>ج.م جوه النافذة</small></div>
+    </div>
+    <div class="bar" style="background:linear-gradient(to left,${col} 0 ${pct}%,#eef2f7 ${pct}% 100%)"></div>
+    <div class="foot">
+      <span class="pill ${urgency(n.left)}">${leftText(n.left)}</span>
+      ${x.fee?`<span class="chip">خصم <b>${x.fee}%</b></span>`:''}
+      <button class="go" data-sheet="${x.d.id}">إذن إرجاع</button>
+    </div>
+  </div>`;
+}
+
+function missedCard(x){
+  return `
+  <div class="dcard" style="opacity:.96" data-open="${x.d.id}">
+    <div class="row">
+      <div class="logo" style="background:linear-gradient(150deg,#94a3b8,#64748b)">${x.d.ini}</div>
+      <div>
+        <div class="name">${x.d.name}</div>
+        <div class="meta">${pl(x.missed.length,'صنف خرج','أصناف خرجت','صنف خرج')} من النافذة ومش هيتقبل</div>
+      </div>
+      <div class="amt" style="color:#e11d48">${money(x.missedValue)}<small>ج.م خسارة</small></div>
+    </div>
+    <div class="foot">
+      <span class="pill grey">${missedText(Math.min(...x.missed.map(v=>v.left)))}</span>
+      <button class="ghost" data-open="${x.d.id}" style="margin-inline-start:auto">شوف التفاصيل</button>
+    </div>
+  </div>`;
+}
+
+function viewDists(g){
+  const list=Object.values(g).sort((a,b)=>{
+    const an=a.next?a.next.left:999, bn=b.next?b.next.left:999; return an-bn;
+  });
+  return `
+  <div class="sec"><h2>الموزعين</h2><span>${DISTS.length} موزع</span></div>
+  ${list.map(x=>x.open.length?distCard(x):missedCard(x)).join('')}
+  <p class="note">كل موزع ليه نافذة إرجاع مختلفة. التطبيق بيحسبها لوحده من تاريخ انتهاء التشغيلة.</p>`;
+}
+
+function viewDist(x){
+  const d=x.d, p=pol(d);
+  const all=[...x.open,...x.missed,...x.returned];
+  return `
+  <button class="back" data-go="home"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg> رجوع</button>
+
+  <section class="hero" style="background:linear-gradient(150deg,${d.c2},${d.c1});box-shadow:0 20px 40px -18px ${d.c2}">
+    <div class="lbl">${d.name}</div>
+    <div class="amount">${money(x.openValue)}<small>ج.م</small></div>
+    <div class="sub">${x.open.length} صنف جوه النافذة${x.next?` • آخر موعد ${fmtDate(x.next.deadline)}`:''}</div>
+  </section>
+
+  <div class="policy">
+    <div style="font-size:12px;font-weight:800">سياسة الإرجاع مع ${d.short}</div>
+    <div class="chips">
+      <span class="chip">بيقبل قبل الانتهاء بـ <b>${p.days} يوم</b></span>
+      <span class="chip">خصم إرجاع <b>${p.fee}%</b></span>
+      <span class="chip">${p.credit}</span>
+      <span class="chip">${p.collect}</span>
+    </div>
+  </div>
+
+  <div class="sec"><h2>الأصناف</h2><span>${pl(all.length,'صنف','أصناف','صنف')}</span></div>
+  ${all.map(v=>itemRow(v)).join('')}
+
+  ${x.open.length?`
+    <div style="height:6px"></div>
+    <button class="btn" data-sheet="${d.id}">
+      <svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 9h6M9 13h4"/></svg>
+      إصدار إذن إرجاع — ${money(x.openValue)} ج.م
+    </button>
+    <p class="note">الإذن بيطلع بضغطة واحدة وبيتجمع فيه كل الأصناف اللي لسه جوه النافذة.</p>
+  `:emptyBox('مفيش أصناف جوه النافذة عند الموزع ده')}
+  `;
+}
+
+function itemRow(v){
+  const pill = v.state==='open'
+    ? `<span class="pill ${urgency(v.left)}">${leftText(v.left)}</span>`
+    : v.state==='missed'
+      ? `<span class="pill red">${missedText(v.left)}</span>`
+      : `<span class="pill green">تم الإرجاع</span>`;
+  return `
+  <div class="item">
+    <div class="l1">
+      <div>
+        <div class="nm">${v.name}</div>
+        <div class="fm">${v.form} • تشغيلة ${v.batch}</div>
+      </div>
+      <div class="pr">${money(v.value)} <span style="font-size:10px;color:#64748b">ج.م</span></div>
+    </div>
+    <div class="l2">
+      ${pill}
+      <span class="tiny">${v.qty} علبة × ${money(v.price)} ج</span>
+      <span class="tiny">• ينتهي ${fmtShort(v.expDate)}</span>
+      ${v.state==='open'?`<span class="tiny">• آخر موعد ${fmtShort(v.deadline)}</span>`:''}
+    </div>
+  </div>`;
+}
+
+function sheetNumber(id){
+  const d=new Date();
+  return 'RT-'+d.getFullYear()+'-'+String(100+id).slice(-3);
+}
+
+function viewSheet(distId){
+  const g=group()[distId];
+  const d=g.d, p=pol(d);
+  const items=g.open;
+  const total=items.reduce((s,v)=>s+v.value,0);
+  const feeAmt=Math.round(total*p.fee/100);
+  const net=total-feeAmt;
+  const no='RT-'+today.getFullYear()+'-'+String(100+ (S.sheets.length+1)).slice(-3);
+  const code='MRT'+distId.toUpperCase().slice(0,4)+today.getFullYear();
+
+  return `
+  <button class="back" data-open="${distId}"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg> رجوع</button>
+
+  <div class="sheet">
+    <div class="hd">
+      <div class="logo" style="background:linear-gradient(150deg,#12a594,#0b6b63)">م</div>
+      <div>
+        <h3>إذن إرجاع بضاعة قريبة الانتهاء</h3>
+        <div class="no">رقم الإذن ${no}</div>
+      </div>
+      <div class="stamp">جاهز للتسليم</div>
+    </div>
+
+    <div class="kv"><span>من</span><span>${PHARMACY}</span></div>
+    <div class="kv"><span>إلى</span><span>${d.name}</span></div>
+    <div class="kv"><span>التاريخ</span><span>${fmtDate(today)}</span></div>
+    <div class="kv"><span>نافذة الإرجاع</span><span>${p.days} يوم قبل الانتهاء</span></div>
+
+    <table class="tbl"><colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"></colgroup>
+      <thead><tr><th>الصنف</th><th>تشغيلة</th><th>كمية</th><th>قيمة</th></tr></thead>
+      <tbody>
+        ${items.map(v=>`<tr><td>${v.name}<div style="font-size:9.5px;color:#94a3b8">ينتهي ${fmtShort(v.expDate)}</div></td><td class="n">${v.batch}</td><td class="n">${v.qty}</td><td class="n">${money(v.value)}</td></tr>`).join('')}
+      </tbody>
+    </table>
+
+    <div class="tot">
+      <div class="r"><span>إجمالي القيمة</span><span>${money(total)} ج.م</span></div>
+      <div class="r"><span>خصم الإرجاع ${p.fee}%</span><span>${p.fee?('− '+money(feeAmt)+' ج.م'):'—'}</span></div>
+      <div class="r big"><span>صافي الرصيد المستحق</span><span>${money(net)} ج.م</span></div>
+      <div class="r" style="color:#0f766e"><span>${p.credit}</span><span>${p.collect}</span></div>
+    </div>
+
+    <div class="barcode">${barcode(code)}</div>
+    <div style="text-align:center;font-size:9.5px;color:#94a3b8;font-weight:700;margin-top:5px;letter-spacing:1px">${code}-${String(100+(S.sheets.length+1)).slice(-3)}</div>
+
+    <div class="sign"><div>توقيع الصيدلي</div><div>توقيع المندوب</div></div>
+  </div>
+
+  <div class="btnrow">
+    <button class="btn ghost" data-print="1">
+      <svg viewBox="0 0 24 24"><path d="M7 9V4h10v5"/><path d="M5 9h14v7h-3v4H8v-4H5z"/></svg>
+      طباعة
+    </button>
+    <button class="btn ghost" data-share="${distId}">
+      <svg viewBox="0 0 24 24"><path d="M12 16V4"/><path d="M8 8l4-4 4 4"/><path d="M5 14v5h14v-5"/></svg>
+      مشاركة
+    </button>
+  </div>
+  <button class="btn" style="margin-top:9px" data-confirm="${distId}">
+    <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+    تأكيد الإرجاع
+  </button>
+  <p class="note">التأكيد بيخصم القيمة من المخزون ويسجل الإذن في سجل الأذونات، ويستنى مندوب ${d.short}.</p>
+  `;
+}
+
+function barcode(seed){
+  let h=0; for(const ch of seed) h=(h*31+ch.charCodeAt(0))%9973;
+  let out='';
+  for(let i=0;i<52;i++){ h=(h*1103515245+12345)%2147483647; const w=(h%3)+1; const t=(h%7)>3?26:34; out+=`<i style="width:${w}px;height:${t}px"></i>`; }
+  return out;
+}
+
+function viewPolicies(g){
+  return `
+  <div class="sec"><h2>سياسات الموزعين</h2><span>تتحفظ لوحدها</span></div>
+  <p class="note" style="margin:0 2px 12px">دي الحاجة اللي مفيش حد بيعملها: كل موزع ليه نافذة وخصم مختلفين. عدّل الرقم وشوف المبالغ بتتغير فوراً.</p>
+  ${DISTS.map(d=>{
+    const p=pol(d);
+    return `
+    <div class="polrow">
+      <div class="top">
+        <div class="logo" style="background:linear-gradient(150deg,${d.c1},${d.c2})">${d.ini}</div>
+        <div>
+          <div style="font-size:13px;font-weight:800">${d.name}</div>
+          <div style="font-size:10.5px;color:#64748b;font-weight:600">${p.credit} • ${p.collect}</div>
+        </div>
+      </div>
+      <div class="grid2">
+        <div>
+          <label>بيقبل الإرجاع قبل الانتهاء بـ (يوم)</label>
+          <input type="number" inputmode="numeric" min="0" max="365" value="${p.days}" data-pol="${d.id}" data-k="days">
+        </div>
+        <div>
+          <label>خصم الإرجاع (%)</label>
+          <input type="number" inputmode="numeric" min="0" max="100" value="${p.fee}" data-pol="${d.id}" data-k="fee">
+        </div>
+      </div>
+    </div>`;
+  }).join('')}
+  <p class="note">لو الموزع قالك "بنقبل الإرجاع قبل الانتهاء بـ ٦٠ يوم" اكتب ٦٠. التطبيق يحسب آخر يوم ويطلع الأذن.</p>`;
+}
+
+function viewReceipts(){
+  const s=S.sheets.slice().reverse();
+  return `
+  <div class="sec"><h2>الأذونات</h2><span>${s.length} إذن</span></div>
+  ${s.length? s.map(r=>{
+    const d=dist(r.d);
+    return `<div class="rcard" data-open-sheet="${r.id}">
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 9h6"/></svg></div>
+      <div>
+        <div style="font-size:12.5px;font-weight:800">${r.no} • ${d?d.name:''}</div>
+        <div style="font-size:10.5px;color:#64748b;font-weight:600">${r.date} • ${r.count} صنف</div>
+      </div>
+      <div style="margin-inline-start:auto;font-size:13px;font-weight:800">${money(r.net)} <span style="font-size:10px;color:#64748b">ج.م</span></div>
+    </div>`;
+  }).join('') : emptyBox('لسه مفيش أذونات. اضغط "إذن إرجاع" من أي موزع.')}`;
+}
+
+function emptyBox(t){ return `<div class="empty">${t}</div>`; }
+
+/* ============ events ============ */
+function bind(){
+  document.querySelectorAll('[data-go]').forEach(el=>el.onclick=()=>go(el.dataset.go));
+  document.querySelectorAll('[data-open]').forEach(el=>el.onclick=()=>go('dist', el.dataset.open));
+  document.querySelectorAll('[data-sheet]').forEach(el=>el.onclick=(e)=>{e.stopPropagation();go('sheet', el.dataset.sheet);});
+  document.querySelectorAll('[data-print]').forEach(el=>el.onclick=()=>window.print());
+  document.querySelectorAll('[data-share]').forEach(el=>el.onclick=()=>shareSheet(el.dataset.share));
+  document.querySelectorAll('[data-confirm]').forEach(el=>el.onclick=()=>confirmReturn(el.dataset.confirm));
+  document.querySelectorAll('[data-pol]').forEach(inp=>inp.onchange=()=>{
+    const id=inp.dataset.pol, k=inp.dataset.k;
+    const val=Math.max(0,Math.min(k==='fee'?100:365, parseInt(inp.value||'0',10)||0));
+    S.policies[id]=Object.assign(pol(dist(id)),{[k]:val}); save();
+    toast(k==='days'?'اتحفظ: النافذة بقت '+val+' يوم':'اتحفظ: الخصم بقى '+val+'%');
+    render();
+  });
+}
+
+function confirmReturn(distId){
+  const g=group()[distId];
+  const items=g.open;
+  if(!items.length) return;
+  const p=pol(g.d);
+  const total=items.reduce((s,v)=>s+v.value,0);
+  const net=total-Math.round(total*p.fee/100);
+  const no='RT-'+today.getFullYear()+'-'+String(100+(S.sheets.length+1)).slice(-3);
+  S.sheets.push({id:Date.now(), no, d:distId, date:fmtShort(today), net, count:items.length});
+  items.forEach(v=>S.returned[v.id]=true);
+  save();
+  toast('تم إنشاء الإذن '+no+' • '+money(net)+' ج.م');
+  go('receipts');
+}
+
+function shareSheet(distId){
+  const g=group()[distId]; const p=pol(g.d);
+  const total=g.open.reduce((s,v)=>s+v.value,0);
+  const net=total-Math.round(total*p.fee/100);
+  const txt=`إذن إرجاع — ${g.d.name}\n${PHARMACY}\n${pl(g.open.length,'صنف واحد','أصناف','صنف')} • ${money(net)} ج.م\nآخر موعد: ${g.next?fmtDate(g.next.deadline):''}\n${p.credit}`;
+  if(navigator.share){ navigator.share({title:'إذن إرجاع', text:txt}).catch(()=>{}); }
+  else if(navigator.clipboard){ navigator.clipboard.writeText(txt).then(()=>toast('الإذن اتنسخ — ابعته للمندوب')); }
+  else { toast('الإذن جاهز للطباعة'); }
+}
+
+let tId=null;
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  clearTimeout(tId); tId=setTimeout(()=>t.classList.remove('show'),2600);
+}
+
+/* deep link: ?v=dist&d=ibnsina  |  ?v=sheet&d=ucp  |  ?v=policies */
+try{
+  const q=new URLSearchParams(location.search);
+  const v=q.get('v'), d=q.get('d');
+  if(v==='dist' && d) route={name:'dist',arg:d};
+  else if(v==='sheet' && d) route={name:'sheet',arg:d};
+  else if(v==='policies') route={name:'policies'};
+  else if(v==='receipts') route={name:'receipts'};
+  else if(v==='dists') route={name:'dists'};
+}catch(e){}
+render();
+</script>
+</body>
+</html>
