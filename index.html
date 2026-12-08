@@ -833,7 +833,7 @@ function viewSheet(distId){
   const feeAmt=Math.round(total*p.fee/100);
   const net=total-feeAmt;
   const no='RT-'+today.getFullYear()+'-'+String(100+ (S.sheets.length+1)).slice(-3);
-  const code='MRT'+distId.toUpperCase().slice(0,4)+today.getFullYear();
+  const code='SB'+distId.toUpperCase().slice(0,4)+today.getFullYear();
 
   return `
   <button class="back" data-open="${distId}"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg> ${t('detail.back')}</button>
