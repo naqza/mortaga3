@@ -42,7 +42,7 @@ body{
 }
 .brandmark:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 45%)}
 .topbar h1{font-size:17px;margin:0;font-weight:800;letter-spacing:-.2px}
-.topbar p{margin:2px 0 0;font-size:11.5px;color:var(--muted);font-weight:600}
+.topbar p{margin:2px 0 0;font-size:11.5px;color:var(--muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:186px}
 .iconbtn{margin-inline-start:auto;width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;box-shadow:0 4px 10px -6px rgba(16,24,40,.25)}
 .iconbtn svg{width:17px;height:17px;stroke:#334155;fill:none;stroke-width:1.7}
 
@@ -100,7 +100,7 @@ body{
 .dcard .name{font-size:13.5px;font-weight:800;line-height:1.25}
 .dcard .meta{font-size:11px;color:var(--muted);font-weight:600;margin-top:2px}
 .dcard .amt{font-size:16px;font-weight:800;margin-inline-start:auto;text-align:left;font-feature-settings:"tnum"}
-.dcard .amt small{display:block;font-size:10px;color:var(--muted);font-weight:700;margin-top:1px}
+.dcard .amt small{display:block;font-size:10px;color:var(--muted);font-weight:700;margin-top:1px;white-space:nowrap}
 .bar{height:6px;border-radius:99px;background:#eef2f7;margin:12px 0 0;overflow:hidden}
 .bar i{display:none}
 .pill{
@@ -253,6 +253,11 @@ body{
 .legend i.pot{background:#e2e8f0}
 .cfoot{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px dashed #eef2f7;font-size:10.5px;font-weight:700;color:#334155}
 .cfoot span+span:before{content:"·";color:#cbd5e1;margin-inline-end:6px}
+.langswitch{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:11px;padding:2px;margin-inline-start:auto;box-shadow:0 4px 10px -6px rgba(16,24,40,.25)}
+.langswitch button{border:0;background:none;font-family:inherit;font-size:10.5px;font-weight:800;color:#94a3b8;padding:5px 9px;border-radius:9px;letter-spacing:.3px}
+.langswitch button.on{background:#0f766e;color:#fff;box-shadow:0 4px 8px -5px rgba(15,118,110,.95)}
+.topbar .iconbtn{margin-inline-start:8px}
+[dir=ltr] .back svg{transform:scaleX(-1)}
 @media print{
   body{background:#fff}
   .topbar,.tabbar,.back,.btn,.btnrow,.note,.hero,.stats,.sec{display:none!important}
@@ -267,7 +272,11 @@ body{
     <div class="brandmark">S</div>
     <div>
       <h1>Stockback</h1>
-      <p>صيدلية النور • المهندسين</p>
+      <p id="pharmacyName">صيدلية النور • المهندسين</p>
+    </div>
+    <div class="langswitch" id="langswitch">
+      <button data-lang="ar">AR</button>
+      <button data-lang="en">EN</button>
     </div>
     <div class="iconbtn" aria-hidden="true">
       <svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-6 6v3.5L4.5 16h15L18 12.5V9a6 6 0 0 0-6-6Z"/><path d="M9.5 19a2.5 2.5 0 0 0 5 0"/></svg>
@@ -281,19 +290,19 @@ body{
   <div class="inner">
     <button class="tab on" data-go="home">
       <svg viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20H4z"/><path d="M9.5 20v-5h5v5"/></svg>
-      الرئيسية
+      <span data-t="tab.home"></span>
     </button>
     <button class="tab" data-go="dists">
       <svg viewBox="0 0 24 24"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="6.5" cy="18" r="1.6"/><circle cx="17.5" cy="18" r="1.6"/></svg>
-      الموزعين
+      <span data-t="tab.dists"></span>
     </button>
     <button class="tab" data-go="receipts">
       <svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>
-      الأذونات
+      <span data-t="tab.receipts"></span>
     </button>
     <button class="tab" data-go="policies">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2 2 2 0 1 1-4 0 1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 4.6 15a2 2 0 1 1 0-4 1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 11.5 4a2 2 0 1 1 4 0 1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 22 11a2 2 0 1 1 0 4 1.7 1.7 0 0 0-2.6 0Z"/></svg>
-      السياسات
+      <span data-t="tab.policies"></span>
     </button>
   </div>
 </nav>
@@ -301,34 +310,130 @@ body{
 <div class="toast" id="toast"></div>
 
 <script>
-/* ============ sample data (بيانات تجريبية) ============ */
-const PHARMACY = 'صيدلية النور — المهندسين';
+/* ============ language ============ */
+let LANG = 'ar';
+try{ const v=localStorage.getItem('sb:lang'); if(v==='ar'||v==='en') LANG=v; }catch(e){}
+const isAr = () => LANG==='ar';
+const LOC = () => isAr() ? 'ar-EG-u-nu-latn' : 'en-GB';
+
+const DICT = {
+  ar: {
+    'tab.home':'الرئيسية','tab.dists':'الموزعين','tab.receipts':'الأذونات','tab.policies':'السياسات',
+    'home.label':'فلوس لسه جوه نافذة الإرجاع','home.start':'ابدأ إرجاع','home.policies':'سياسات الموزعين',
+    'stat.soon':'هيتوه خلال 7 أيام','stat.missed':'فاتت نافذته',
+    'sec.nearest':'الأقرب الأول','sec.missed':'فاتت النافذة','sec.dists':'الموزعين','sec.items':'الأصناف',
+    'sec.policies':'سياسات الموزعين','sec.receipts':'الأذونات',
+    'card.inside':'جوه النافذة','card.lastDay':'آخر موعد {d}','card.fee':'خصم {p}%','card.return':'إذن إرجاع',
+    'card.details':'شوف التفاصيل','card.done':'تم الإرجاع','card.missedLine':'من النافذة ومش هيتقبل','card.lost':'خسارة',
+    'detail.back':'رجوع','detail.policy':'سياسة الإرجاع مع {name}','detail.issue':'إصدار إذن إرجاع — {amt} ج.م',
+    'detail.note':'الإذن بيطلع بضغطة واحدة وبيتجمع فيه كل الأصناف اللي لسه جوه النافذة.',
+    'detail.noItems':'مفيش أصناف جوه النافذة عند الموزع ده',
+    'chip.days':'بيقبل قبل الانتهاء بـ {n} يوم','chip.fee':'خصم إرجاع {p}%',
+    'pol.nextInvoice':'رصيد على الفاتورة الجاية','pol.pickup':'بياخدوا من الفرع','pol.weDeliver':'إحنا بنوصّل للمخزن',
+    'item.batch':'تشغيلة {b}','item.expires':'ينتهي {d}','item.last':'آخر موعد {d}',
+    'sheet.title':'إذن إرجاع بضاعة قريبة الانتهاء','sheet.no':'رقم الإذن {no}','sheet.stamp':'جاهز للتسليم',
+    'sheet.from':'من','sheet.to':'إلى','sheet.date':'التاريخ','sheet.window':'نافذة الإرجاع',
+    'sheet.windowVal':'{n} يوم قبل الانتهاء','sheet.colItem':'الصنف','sheet.colBatch':'تشغيلة','sheet.colQty':'كمية','sheet.colValue':'قيمة',
+    'sheet.total':'إجمالي القيمة','sheet.fee':'خصم الإرجاع {p}%','sheet.net':'صافي الرصيد المستحق',
+    'sheet.print':'طباعة','sheet.share':'مشاركة','sheet.confirm':'تأكيد الإرجاع',
+    'sheet.note':'التأكيد بيخصم القيمة من المخزون ويسجل الإذن في سجل الأذونات، ويستنى مندوب {name}.',
+    'sheet.signPh':'توقيع الصيدلي','sheet.signRep':'توقيع المندوب',
+    'sheet.footer':'Stockback · إدارة إرجاع الأدوية قريبة الانتهاء',
+    'policies.intro':'دي الحاجة اللي مفيش حد بيعملها: كل موزع ليه نافذة وخصم مختلفين. عدّل الرقم وشوف المبالغ بتتغير فوراً.',
+    'policies.days':'بيقبل الإرجاع قبل الانتهاء بـ (يوم)','policies.fee':'خصم الإرجاع (%)',
+    'policies.note':'لو الموزع قالك "بنقبل الإرجاع قبل الانتهاء بـ 60 يوم" اكتب 60. التطبيق يحسب آخر يوم ويطلع الأذن.',
+    'policies.reset':'إعادة ضبط البيانات التجريبية',
+    'receipts.empty':'لسه مفيش أذونات. اضغط "إذن إرجاع" من أي موزع.',
+    'empty.none':'مفيش حاجة جوه نافذة الإرجاع دلوقتي','empty.items':'مفيش أصناف جوه النافذة عند الموزع ده',
+    'toast.savedDays':'اتحفظ: النافذة بقت {n} يوم','toast.savedFee':'اتحفظ: الخصم بقى {p}%',
+    'toast.created':'تم إنشاء الإذن {no} · {amt} ج.م','toast.reset':'البيانات رجعت لحالتها','toast.copied':'الإذن اتنسخ — ابعته للمندوب',
+    'tick.title':'مؤشر الفلوس','tick.sub':'صافي كل شهر: رجع مقابل ضاع','tick.rate':'{p}% استرجاع',
+    'tick.up':'رجع أكتر','tick.down':'ضاع أكتر','tick.pot':'لسه ممكن','tick.rec':'رجع','tick.lost':'ضاع',
+    'home.foot':'الأرقام دي محسوبة من سياسة كل موزع: كام يوم قبل الانتهاء بيقبل الإرجاع، والخصم، ومين بياخد البضاعة.',
+    'demo.flag':'بيانات تجريبية','share.title':'إذن إرجاع','home.next':'أقرب موعد {d}','sec.loss':'خسارة',
+    'dists.note':'كل موزع ليه نافذة إرجاع مختلفة. التطبيق بيحسبها لوحده من تاريخ انتهاء التشغيلة.',
+    'st.returned':'تم الإرجاع','tick.rateWord':'استرجاع','share.last':'آخر موعد: {d}'
+  },
+  en: {
+    'tab.home':'Home','tab.dists':'Distributors','tab.receipts':'Sheets','tab.policies':'Policies',
+    'home.label':'Money still inside the return window','home.start':'Start a return','home.policies':'Distributor policies',
+    'stat.soon':'Lost within 7 days','stat.missed':'Window missed',
+    'sec.nearest':'Closest deadline','sec.missed':'Window missed','sec.dists':'Distributors','sec.items':'Items',
+    'sec.policies':'Distributor policies','sec.receipts':'Return sheets',
+    'card.inside':'in window','card.lastDay':'last day {d}','card.fee':'{p}% fee','card.return':'Return sheet',
+    'card.details':'Details','card.done':'Returned','card.missedLine':'left the window, not accepted','card.lost':'lost',
+    'detail.back':'Back','detail.policy':'Return policy with {name}','detail.issue':'Create return sheet — EGP {amt}',
+    'detail.note':'One tap collects every item still inside the window.',
+    'detail.noItems':'No items inside this distributor window',
+    'chip.days':'Accepts {n} days before expiry','chip.fee':'{p}% return fee',
+    'pol.nextInvoice':'Credit on the next invoice','pol.pickup':'They collect from the branch','pol.weDeliver':'We deliver to their warehouse',
+    'item.batch':'Batch {b}','item.expires':'Expires {d}','item.last':'last day {d}',
+    'sheet.title':'Return authorisation — near-expiry stock','sheet.no':'Sheet no. {no}','sheet.stamp':'Ready to hand over',
+    'sheet.from':'From','sheet.to':'To','sheet.date':'Date','sheet.window':'Return window',
+    'sheet.windowVal':'{n} days before expiry','sheet.colItem':'Item','sheet.colBatch':'Batch','sheet.colQty':'Qty','sheet.colValue':'Value',
+    'sheet.total':'Total value','sheet.fee':'Return fee {p}%','sheet.net':'Net credit due',
+    'sheet.print':'Print','sheet.share':'Share','sheet.confirm':'Confirm return',
+    'sheet.note':'Confirming removes the value from stock and logs the sheet under Sheets. It waits for the {name} rep.',
+    'sheet.signPh':'Pharmacist','sheet.signRep':'Rep',
+    'sheet.footer':'Stockback · near-expiry returns management',
+    'policies.intro':'The part nobody sells: every distributor has its own window and fee. Change a number and the money moves.',
+    'policies.days':'Accepts returns before expiry (days)','policies.fee':'Return fee (%)',
+    'policies.note':'If the rep says "we take returns 60 days before expiry", type 60. The app works out the last day and builds the sheet.',
+    'policies.reset':'Reset demo data',
+    'receipts.empty':'No sheets yet. Tap "Return sheet" on any distributor.',
+    'empty.none':'Nothing inside a return window right now','empty.items':'No items inside this distributor window',
+    'toast.savedDays':'Saved: window is {n} days','toast.savedFee':'Saved: fee is {p}%',
+    'toast.created':'Sheet {no} created · EGP {amt}','toast.reset':'Demo data reset','toast.copied':'Sheet copied — send it to the rep',
+    'tick.title':'Money index','tick.sub':'Monthly net: recovered vs lost','tick.rate':'{p}% recovered',
+    'tick.up':'Recovered more','tick.down':'Lost more','tick.pot':'still recoverable','tick.rec':'rec','tick.lost':'lost',
+    'home.foot':'Every number is computed from each distributor policy: how many days before expiry they accept returns, the fee, and who collects.',
+    'demo.flag':'Sample data','share.title':'Return sheet','home.next':'nearest {d}','sec.loss':'lost',
+    'dists.note':'Each distributor has its own return window. The app works it out from each batch expiry.',
+    'st.returned':'Returned','tick.rateWord':'recovered','share.last':'Last day: {d}'
+  }
+};
+function t(k, vars){
+  let out = (DICT[LANG] && DICT[LANG][k]) || DICT.ar[k] || k;
+  if(vars) for(const key in vars) out = out.split('{'+key+'}').join(vars[key]);
+  return out;
+}
+const cur = () => isAr() ? 'ج.م' : 'EGP';
+function applyLang(){
+  document.documentElement.lang = LANG;
+  document.documentElement.dir = isAr() ? 'rtl' : 'ltr';
+  try{ localStorage.setItem('sb:lang', LANG); }catch(e){}
+}
+
+/* ============ sample data ============ */
+const PHARMACY = { ar:'صيدلية النور — المهندسين', en:'Al Nour Pharmacy' };
+const pharmName = () => PHARMACY[LANG];
 
 const DISTS = [
-  { id:'ibnsina', ini:'I', name:'ابن سينا فارما', short:'ابن سينا', days:90, fee:0,
-    credit:'رصيد على الفاتورة الجاية', collect:'بياخدوا من الفرع', c1:'#0e7490', c2:'#155e75' },
-  { id:'ucp', ini:'U', name:'المتحدة للصيدلة (UCP)', short:'المتحدة', days:60, fee:5,
-    credit:'رصيد على الفاتورة الجاية', collect:'إحنا بنوصّل للمخزن', c1:'#7c3aed', c2:'#5b21b6' },
-  { id:'multi', ini:'M', name:'ملتي فارما', short:'ملتي', days:120, fee:0,
-    credit:'رصيد على الفاتورة الجاية', collect:'بياخدوا من الفرع', c1:'#c2410c', c2:'#9a3412' },
-  { id:'eva', ini:'E', name:'إيفا فارما', short:'إيفا', days:90, fee:3,
-    credit:'رصيد على الفاتورة الجاية', collect:'بياخدوا من الفرع', c1:'#be123c', c2:'#881337' },
-  { id:'alex', ini:'A', name:'الإسكندرية فارما', short:'الإسكندرية', days:45, fee:10,
-    credit:'رصيد على الفاتورة الجاية', collect:'إحنا بنوصّل للمخزن', c1:'#0369a1', c2:'#075985' }
+  { id:'ibnsina', ini:'I', days:90, fee:0, credit:'nextInvoice', collect:'pickup', c1:'#0e7490', c2:'#155e75',
+    name:{ar:'ابن سينا فارما', en:'Ibn Sina Pharma'}, short:{ar:'ابن سينا', en:'Ibn Sina'} },
+  { id:'ucp', ini:'U', days:60, fee:5, credit:'nextInvoice', collect:'weDeliver', c1:'#7c3aed', c2:'#5b21b6',
+    name:{ar:'المتحدة للصيدلة (UCP)', en:'United Pharmacies (UCP)'}, short:{ar:'المتحدة', en:'UCP'} },
+  { id:'multi', ini:'M', days:120, fee:0, credit:'nextInvoice', collect:'pickup', c1:'#c2410c', c2:'#9a3412',
+    name:{ar:'ملتي فارما', en:'Multipharma'}, short:{ar:'ملتي', en:'Multipharma'} },
+  { id:'eva', ini:'E', days:90, fee:3, credit:'nextInvoice', collect:'pickup', c1:'#be123c', c2:'#881337',
+    name:{ar:'إيفا فارما', en:'Eva Pharma'}, short:{ar:'إيفا', en:'Eva'} },
+  { id:'alex', ini:'A', days:45, fee:10, credit:'nextInvoice', collect:'weDeliver', c1:'#0369a1', c2:'#075985',
+    name:{ar:'الإسكندرية فارما', en:'Alexandria Pharma'}, short:{ar:'الإسكندرية', en:'Alexandria'} }
 ];
+const dName  = d => d.name[LANG];
+const dShort = d => d.short[LANG];
 
-/* daysLeftToExpiry: days until the batch expires (relative so the demo never goes stale) */
 const ITEMS = [
-  { id:'i1', d:'ibnsina', name:'أوجمنتين 1 جم', form:'14 قرص', batch:'AG2140', qty:6,  price:195, exp:92  },
-  { id:'i2', d:'ibnsina', name:'كونكور 5 مجم',  form:'30 قرص', batch:'CN7712', qty:9,  price:78,  exp:95  },
-  { id:'i3', d:'ibnsina', name:'نيكسيوم 40 مجم', form:'14 قرص', batch:'NX3390', qty:4,  price:210, exp:120 },
-  { id:'i4', d:'ucp',     name:'جلوكوفاج 850',   form:'30 قرص', batch:'GL5521', qty:12, price:60,  exp:63  },
-  { id:'i5', d:'ucp',     name:'فولتارين إيمولجيل', form:'50 جم', batch:'VL7714', qty:8, price:105, exp:90  },
-  { id:'i6', d:'multi',   name:'زيرتك 10 مجم',   form:'10 أقراص', batch:'ZR1188', qty:10, price:45, exp:125 },
-  { id:'i7', d:'multi',   name:'أموكسيل 500',    form:'12 كبسولة', batch:'AM9032', qty:7, price:90, exp:100 },
-  { id:'i8', d:'eva',     name:'بانادول إكسترا', form:'24 قرص', batch:'PN4402', qty:15, price:55,  exp:91  },
-  { id:'i9', d:'eva',     name:'فيتامين د 5000', form:'30 كبسولة', batch:'VD2210', qty:5, price:130, exp:150 },
-  { id:'i10',d:'alex',    name:'تافانيك 500',    form:'7 أقراص', batch:'TV6615', qty:6, price:145, exp:40  }
+  { id:'i1', d:'ibnsina', name:{ar:'أوجمنتين 1 جم',en:'Augmentin 1g'}, form:{ar:'14 قرص',en:'14 tabs'}, batch:'AG2140', qty:6,  price:195, exp:92  },
+  { id:'i2', d:'ibnsina', name:{ar:'كونكور 5 مجم',en:'Concor 5mg'}, form:{ar:'30 قرص',en:'30 tabs'}, batch:'CN7712', qty:9,  price:78,  exp:95  },
+  { id:'i3', d:'ibnsina', name:{ar:'نيكسيوم 40 مجم',en:'Nexium 40mg'}, form:{ar:'14 قرص',en:'14 tabs'}, batch:'NX3390', qty:4,  price:210, exp:120 },
+  { id:'i4', d:'ucp',     name:{ar:'جلوكوفاج 850',en:'Glucophage 850'}, form:{ar:'30 قرص',en:'30 tabs'}, batch:'GL5521', qty:12, price:60,  exp:63  },
+  { id:'i5', d:'ucp',     name:{ar:'فولتارين إيمولجيل',en:'Voltaren Emulgel'}, form:{ar:'50 جم',en:'50 g'}, batch:'VL7714', qty:8, price:105, exp:90  },
+  { id:'i6', d:'multi',   name:{ar:'زيرتك 10 مجم',en:'Zyrtec 10mg'}, form:{ar:'10 أقراص',en:'10 tabs'}, batch:'ZR1188', qty:10, price:45, exp:125 },
+  { id:'i7', d:'multi',   name:{ar:'أموكسيل 500',en:'Amoxil 500'}, form:{ar:'12 كبسولة',en:'12 caps'}, batch:'AM9032', qty:7, price:90, exp:100 },
+  { id:'i8', d:'eva',     name:{ar:'بانادول إكسترا',en:'Panadol Extra'}, form:{ar:'24 قرص',en:'24 tabs'}, batch:'PN4402', qty:15, price:55,  exp:91  },
+  { id:'i9', d:'eva',     name:{ar:'فيتامين د 5000',en:'Vitamin D 5000'}, form:{ar:'30 كبسولة',en:'30 caps'}, batch:'VD2210', qty:5, price:130, exp:150 },
+  { id:'i10',d:'alex',    name:{ar:'تافانيك 500',en:'Tavanic 500'}, form:{ar:'7 أقراص',en:'7 tabs'}, batch:'TV6615', qty:6, price:145, exp:40  }
 ];
 
 /* ============ state ============ */
@@ -344,8 +449,8 @@ function dist(id){ return DISTS.find(x=>x.id===id); }
 const DAY=86400000;
 const today = (()=>{ const t=new Date(); return new Date(t.getFullYear(),t.getMonth(),t.getDate()); })();
 function addDays(dt,n){ return new Date(dt.getTime()+n*DAY); }
-function fmtDate(dt){ return new Intl.DateTimeFormat('ar-EG-u-nu-latn',{weekday:'long',day:'numeric',month:'long'}).format(dt); }
-function fmtShort(dt){ return new Intl.DateTimeFormat('ar-EG-u-nu-latn',{day:'numeric',month:'short'}).format(dt); }
+function fmtDate(dt){ return new Intl.DateTimeFormat(LOC(),{weekday:'long',day:'numeric',month:'long'}).format(dt); }
+function fmtShort(dt){ return new Intl.DateTimeFormat(LOC(),{day:'numeric',month:'short'}).format(dt); }
 function money(n){ return new Intl.NumberFormat('en-US').format(Math.round(n)); }
 
 function itemView(it){
@@ -355,8 +460,8 @@ function itemView(it){
   const left = it.exp - p.days;              // days left inside the return window
   const value = it.qty * it.price;
   const returned = !!S.returned[it.id];
-  return { ...it, expDate, deadline, left, value, returned, policyDays:p.days, fee:p.fee,
-           state: returned ? 'returned' : (left >= 0 ? 'open' : 'missed') };
+  return { ...it, name:it.name[LANG], form:it.form[LANG], expDate, deadline, left, value, returned,
+           policyDays:p.days, fee:p.fee, state: returned ? 'returned' : (left >= 0 ? 'open' : 'missed') };
 }
 const views = () => ITEMS.map(itemView);
 
@@ -370,8 +475,7 @@ function group(){
     const openValue = open.reduce((s,v)=>s+v.value,0);
     const missedValue = missed.reduce((s,v)=>s+v.value,0);
     const next = open.slice().sort((a,b)=>a.left-b.left)[0];
-    out[d.id] = { d, items, open, missed, returned, openValue, missedValue, next,
-                  fee: pol(d).fee };
+    out[d.id] = { d, items, open, missed, returned, openValue, missedValue, next, fee: pol(d).fee };
   });
   return out;
 }
@@ -382,24 +486,54 @@ function urgency(left){
   return 'green';
 }
 function leftText(left){
-  if(left===0) return 'آخر يوم النهاردة';
-  if(left===1) return 'باقي يوم';
-  if(left===2) return 'باقي يومين';
-  if(left<=10) return 'باقي '+left+' أيام';
-  return 'باقي '+left+' يوم';
+  if(isAr()){
+    if(left===0) return 'آخر يوم النهاردة';
+    if(left===1) return 'باقي يوم';
+    if(left===2) return 'باقي يومين';
+    if(left<=10) return 'باقي '+left+' أيام';
+    return 'باقي '+left+' يوم';
+  }
+  if(left===0) return 'Last day today';
+  if(left===1) return '1 day left';
+  return left+' days left';
 }
 function missedText(left){
   const n=Math.abs(left);
-  if(n===1) return 'فاتت من يوم';
-  if(n<=10) return 'فاتت من '+n+' أيام';
-  return 'فاتت من '+n+' يوم';
+  if(isAr()){
+    if(n===1) return 'فاتت من يوم';
+    if(n<=10) return 'فاتت من '+n+' أيام';
+    return 'فاتت من '+n+' يوم';
+  }
+  if(n===1) return 'Missed by a day';
+  return 'Missed by '+n+' days';
 }
-function pl(n, one, few, many){ return n===1?one : (n>=2&&n<=10?n+' '+few : n+' '+many); }
+function itemN(n){
+  if(isAr()) return n===1 ? 'صنف واحد' : n===2 ? 'صنفين' : (n>=3 && n<=10 ? n+' أصناف' : n+' صنف');
+  return n===1 ? '1 item' : n+' items';
+}
+function distN(n){
+  if(isAr()) return n===1 ? 'موزع واحد' : n+' موزعين';
+  return n===1 ? '1 distributor' : n+' distributors';
+}
+function boxesTxt(q,price){
+  return isAr() ? q+' علبة × '+money(price)+' ج' : q+' boxes × EGP '+money(price);
+}
+function sheetN(n){
+  if(isAr()) return n===1 ? 'إذن واحد' : n+' أذونات';
+  return n===1 ? '1 sheet' : n+' sheets';
+}
+function applyStatic(){
+  document.title = 'Stockback — ' + (isAr() ? 'مواعيد إرجاع الموزعين' : 'Distributor return windows');
+  document.querySelectorAll('[data-t]').forEach(el=>{ el.textContent = t(el.dataset.t); });
+  const pn=document.getElementById('pharmacyName'); if(pn) pn.textContent = pharmName();
+  document.querySelectorAll('.langswitch button').forEach(b=>b.classList.toggle('on', b.dataset.lang===LANG));
+}
 
 /* ============ router ============ */
 let route = {name:'home'};
 function go(name, arg){ route={name,arg}; window.scrollTo({top:0,behavior:'instant'}); render(); }
 function render(){
+  applyStatic();
   const v=document.getElementById('view');
   const g=group();
   if(route.name==='home')      v.innerHTML=viewHome(g);
@@ -421,7 +555,7 @@ const PAST = [ {rec:1850,lost:640}, {rec:2400,lost:520}, {rec:1600,lost:980}, {r
 
 function months(){
   const now=new Date();
-  const fmt=new Intl.DateTimeFormat('ar-EG',{month:'long'});
+  const fmt=new Intl.DateTimeFormat(LOC(),{month:'short'});
   const out=[];
   for(let i=5;i>=0;i--){
     const d=new Date(now.getFullYear(), now.getMonth()-i, 1);
@@ -455,7 +589,7 @@ function tickRow(m, max){
         </span>
         <span class="pct ${dir}" data-count="${share}" data-fmt="pct">0%</span>
       </div>
-      <div class="tsub">رجع <b>${money(m.rec)}</b> · ضاع <b>${money(m.lost)}</b></div>
+      <div class="tsub">${t('tick.rec')} <b>${money(m.rec)}</b> · ${t('tick.lost')} <b>${money(m.lost)}</b></div>
     </div>`;
 }
 
@@ -466,17 +600,17 @@ function chartCard(){
   const max=Math.max(...ms.map(m=>Math.abs(m.rec-m.lost)))||1;
   const totRec=ms.reduce((s,m)=>s+m.rec,0), totLost=ms.reduce((s,m)=>s+m.lost,0);
   const rate=Math.round(totRec/Math.max(1,totRec+totLost)*100);
-  const cur=ms[ms.length-1];
+  const last=ms[ms.length-1];
   const rows=ms.slice().reverse();
 
   return `
   <div class="chart">
     <div class="chead">
       <div>
-        <div class="ct">مؤشر الفلوس</div>
-        <div class="cs">صافي كل شهر: رجع مقابل ضاع</div>
+        <div class="ct">${t('tick.title')}</div>
+        <div class="cs">${t('tick.sub')}</div>
       </div>
-      <div class="rate"><span data-count="${rate}">0</span>% استرجاع</div>
+      <div class="rate"><span data-count="${rate}">0</span>% ${t('tick.rateWord')}</div>
     </div>
 
     <div class="tick">
@@ -484,15 +618,15 @@ function chartCard(){
     </div>
 
     <div class="legend">
-      <span><i class="up"></i> رجع أكتر</span>
-      <span><i class="down"></i> ضاع أكتر</span>
-      <span><i class="pot"></i> لسه ممكن ${money(pot)} ج.م</span>
+      <span><i class="up"></i> ${t('tick.up')}</span>
+      <span><i class="down"></i> ${t('tick.down')}</span>
+      <span><i class="pot"></i> ${t('tick.pot')} ${money(pot)} ${cur()}</span>
     </div>
 
     <div class="cfoot">
-      <span>${cur.label}: <b style="color:#0f766e">${money(cur.rec)}</b> مسترجع</span>
-      <span><b style="color:#be123c">${money(cur.lost)}</b> ضايع</span>
-      <span><b>${money(pot)}</b> لسه ممكن</span>
+      <span>${last.label}: <b style="color:#0f766e">${money(last.rec)}</b> ${t('tick.rec')}</span>
+      <span><b style="color:#be123c">${money(last.lost)}</b> ${t('tick.lost')}</span>
+      <span><b>${money(pot)}</b> ${t('tick.pot')}</span>
     </div>
   </div>`;
 }
@@ -544,61 +678,61 @@ function viewHome(g){
   <section class="hero">
     <div class="lbl">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 7h15a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 7l12-3v3"/><circle cx="16.5" cy="13" r="1.2"/></svg>
-      فلوس لسه جوه نافذة الإرجاع
+      ${t('home.label')}
     </div>
-    <div class="amount">${money(openValue)}<small>ج.م</small></div>
-    <div class="sub">${withOpen.length===1?'موزع واحد':withOpen.length+' موزعين'} • ${pl(openItems,'صنف واحد','أصناف','صنف')}${next?` • أقرب موعد ${fmtDate(next.deadline)}`:''}</div>
+    <div class="amount">${money(openValue)}<small>${cur()}</small></div>
+    <div class="sub">${distN(withOpen.length)} • ${itemN(openItems)}${next?` • ${t('home.next',{d:fmtDate(next.deadline)})}`:''}</div>
     <div class="cta">
-      <button class="primary" data-go="dists">ابدأ إرجاع</button>
-      <button data-go="policies">سياسات الموزعين</button>
+      <button class="primary" data-go="dists">${t('home.start')}</button>
+      <button data-go="policies">${t('home.policies')}</button>
     </div>
   </section>
 
   <div class="stats">
     <div class="stat">
-      <div class="k"><span class="dot" style="background:#f59e0b"></span> هيتوه خلال ٧ أيام</div>
-      <div class="v warn">${money(soon)} <span style="font-size:11px;font-weight:700;color:#64748b">ج.م</span></div>
+      <div class="k"><span class="dot" style="background:#f59e0b"></span> ${t('stat.soon')}</div>
+      <div class="v warn">${money(soon)} <span style="font-size:11px;font-weight:700;color:#64748b">${cur()}</span></div>
     </div>
     <div class="stat">
-      <div class="k"><span class="dot" style="background:#e11d48"></span> فاتت نافذته</div>
-      <div class="v danger">${money(missedValue)} <span style="font-size:11px;font-weight:700;color:#64748b">ج.م</span></div>
+      <div class="k"><span class="dot" style="background:#e11d48"></span> ${t('stat.missed')}</div>
+      <div class="v danger">${money(missedValue)} <span style="font-size:11px;font-weight:700;color:#64748b">${cur()}</span></div>
     </div>
   </div>
 
   ${chartCard()}
 
-  <div class="sec"><h2>الأقرب الأول</h2><span>${withOpen.length} موزع</span></div>
-  ${withOpen.map(x=>distCard(x)).join('') || emptyBox('مفيش حاجة جوه نافذة الإرجاع دلوقتي')}
+  <div class="sec"><h2>${t('sec.nearest')}</h2><span>${distN(withOpen.length)}</span></div>
+  ${withOpen.map(x=>distCard(x)).join('') || emptyBox(t('empty.none'))}
 
   ${list.some(x=>x.missed.length)?`
-    <div class="sec"><h2>فاتت النافذة</h2><span>خسارة</span></div>
+    <div class="sec"><h2>${t('sec.missed')}</h2><span>${t('sec.loss')}</span></div>
     ${list.filter(x=>x.missed.length).map(x=>missedCard(x)).join('')}
   `:''}
 
-  <p class="note">الأرقام دي محسوبة من سياسة كل موزع: كام يوم قبل الانتهاء بيقبل الإرجاع، والخصم، ومين بياخد البضاعة. <span class="demoflag">بيانات تجريبية</span></p>
+  <p class="note">${t('home.foot')} <span class="demoflag">${t('demo.flag')}</span></p>
   `;
 }
 
 function distCard(x){
   const n=x.next;
-  const pct=Math.max(7,Math.min(100, Math.round((n.left/Math.max(1,pol(x.d).days))*100)));
+  const pct=Math.max(5,Math.min(100, Math.round((n.left/Math.max(1,pol(x.d).days))*100)));
   const col = n.left<=2?'#e11d48':n.left<=7?'#f59e0b':'#12a594';
   return `
   <div class="dcard" data-open="${x.d.id}">
-    ${x.returned.length?`<span class="done-tag">تم الإرجاع</span>`:''}
+    ${x.returned.length?`<span class="done-tag">${t('card.done')}</span>`:''}
     <div class="row">
       <div class="logo" style="background:linear-gradient(150deg,${x.d.c1},${x.d.c2})">${x.d.ini}</div>
       <div>
-        <div class="name">${x.d.name}</div>
-        <div class="meta">${pl(x.open.length,'صنف واحد','أصناف','صنف')} • آخر موعد ${fmtDate(n.deadline)}</div>
+        <div class="name">${dName(x.d)}</div>
+        <div class="meta">${itemN(x.open.length)} • ${t('card.lastDay',{d:fmtDate(n.deadline)})}</div>
       </div>
-      <div class="amt">${money(x.openValue)}<small>ج.م جوه النافذة</small></div>
+      <div class="amt">${money(x.openValue)}<small>${cur()} ${t('card.inside')}</small></div>
     </div>
     <div class="bar" style="background:linear-gradient(to left,${col} 0 ${pct}%,#eef2f7 ${pct}% 100%)"></div>
     <div class="foot">
       <span class="pill ${urgency(n.left)}">${leftText(n.left)}</span>
-      ${x.fee?`<span class="chip">خصم <b>${x.fee}%</b></span>`:''}
-      <button class="go" data-sheet="${x.d.id}">إذن إرجاع</button>
+      ${x.fee?`<span class="chip">${t('card.fee',{p:x.fee})}</span>`:''}
+      <button class="go" data-sheet="${x.d.id}">${t('card.return')}</button>
     </div>
   </div>`;
 }
@@ -609,14 +743,14 @@ function missedCard(x){
     <div class="row">
       <div class="logo" style="background:linear-gradient(150deg,#94a3b8,#64748b)">${x.d.ini}</div>
       <div>
-        <div class="name">${x.d.name}</div>
-        <div class="meta">${pl(x.missed.length,'صنف خرج','أصناف خرجت','صنف خرج')} من النافذة ومش هيتقبل</div>
+        <div class="name">${dName(x.d)}</div>
+        <div class="meta">${itemN(x.missed.length)} ${t('card.missedLine')}</div>
       </div>
-      <div class="amt" style="color:#e11d48">${money(x.missedValue)}<small>ج.م خسارة</small></div>
+      <div class="amt" style="color:#e11d48">${money(x.missedValue)}<small>${cur()} ${t('card.lost')}</small></div>
     </div>
     <div class="foot">
       <span class="pill grey">${missedText(Math.min(...x.missed.map(v=>v.left)))}</span>
-      <button class="ghost" data-open="${x.d.id}" style="margin-inline-start:auto">شوف التفاصيل</button>
+      <button class="ghost" data-open="${x.d.id}" style="margin-inline-start:auto">${t('card.details')}</button>
     </div>
   </div>`;
 }
@@ -626,44 +760,44 @@ function viewDists(g){
     const an=a.next?a.next.left:999, bn=b.next?b.next.left:999; return an-bn;
   });
   return `
-  <div class="sec"><h2>الموزعين</h2><span>${DISTS.length} موزع</span></div>
+  <div class="sec"><h2>${t('sec.dists')}</h2><span>${distN(DISTS.length)}</span></div>
   ${list.map(x=>x.open.length?distCard(x):missedCard(x)).join('')}
-  <p class="note">كل موزع ليه نافذة إرجاع مختلفة. التطبيق بيحسبها لوحده من تاريخ انتهاء التشغيلة.</p>`;
+  <p class="note">${t('dists.note')}</p>`;
 }
 
 function viewDist(x){
   const d=x.d, p=pol(d);
   const all=[...x.open,...x.missed,...x.returned];
   return `
-  <button class="back" data-go="home"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg> رجوع</button>
+  <button class="back" data-go="home"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg> ${t('detail.back')}</button>
 
   <section class="hero" style="background:linear-gradient(150deg,${d.c2},${d.c1});box-shadow:0 20px 40px -18px ${d.c2}">
-    <div class="lbl">${d.name}</div>
-    <div class="amount">${money(x.openValue)}<small>ج.م</small></div>
-    <div class="sub">${x.open.length} صنف جوه النافذة${x.next?` • آخر موعد ${fmtDate(x.next.deadline)}`:''}</div>
+    <div class="lbl">${dName(d)}</div>
+    <div class="amount">${money(x.openValue)}<small>${cur()}</small></div>
+    <div class="sub">${itemN(x.open.length)} ${t('card.inside')}${x.next?` • ${t('card.lastDay',{d:fmtDate(x.next.deadline)})}`:''}</div>
   </section>
 
   <div class="policy">
-    <div style="font-size:12px;font-weight:800">سياسة الإرجاع مع ${d.short}</div>
+    <div style="font-size:12px;font-weight:800">${t('detail.policy',{name:dShort(d)})}</div>
     <div class="chips">
-      <span class="chip">بيقبل قبل الانتهاء بـ <b>${p.days} يوم</b></span>
-      <span class="chip">خصم إرجاع <b>${p.fee}%</b></span>
-      <span class="chip">${p.credit}</span>
-      <span class="chip">${p.collect}</span>
+      <span class="chip">${t('chip.days',{n:p.days})}</span>
+      <span class="chip">${t('chip.fee',{p:p.fee})}</span>
+      <span class="chip">${t('pol.'+p.credit)}</span>
+      <span class="chip">${t('pol.'+p.collect)}</span>
     </div>
   </div>
 
-  <div class="sec"><h2>الأصناف</h2><span>${pl(all.length,'صنف','أصناف','صنف')}</span></div>
+  <div class="sec"><h2>${t('sec.items')}</h2><span>${itemN(all.length)}</span></div>
   ${all.map(v=>itemRow(v)).join('')}
 
   ${x.open.length?`
     <div style="height:6px"></div>
     <button class="btn" data-sheet="${d.id}">
       <svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 9h6M9 13h4"/></svg>
-      إصدار إذن إرجاع — ${money(x.openValue)} ج.م
+      ${t('detail.issue',{amt:money(x.openValue)})}
     </button>
-    <p class="note">الإذن بيطلع بضغطة واحدة وبيتجمع فيه كل الأصناف اللي لسه جوه النافذة.</p>
-  `:emptyBox('مفيش أصناف جوه النافذة عند الموزع ده')}
+    <p class="note">${t('detail.note')}</p>
+  `:emptyBox(t('detail.noItems'))}
   `;
 }
 
@@ -672,28 +806,23 @@ function itemRow(v){
     ? `<span class="pill ${urgency(v.left)}">${leftText(v.left)}</span>`
     : v.state==='missed'
       ? `<span class="pill red">${missedText(v.left)}</span>`
-      : `<span class="pill green">تم الإرجاع</span>`;
+      : `<span class="pill green">${t('st.returned')}</span>`;
   return `
   <div class="item">
     <div class="l1">
       <div>
         <div class="nm">${v.name}</div>
-        <div class="fm">${v.form} • تشغيلة ${v.batch}</div>
+        <div class="fm">${v.form} • ${t('item.batch',{b:v.batch})}</div>
       </div>
-      <div class="pr">${money(v.value)} <span style="font-size:10px;color:#64748b">ج.م</span></div>
+      <div class="pr">${money(v.value)} <span style="font-size:10px;color:#64748b">${cur()}</span></div>
     </div>
     <div class="l2">
       ${pill}
-      <span class="tiny">${v.qty} علبة × ${money(v.price)} ج</span>
-      <span class="tiny">• ينتهي ${fmtShort(v.expDate)}</span>
-      ${v.state==='open'?`<span class="tiny">• آخر موعد ${fmtShort(v.deadline)}</span>`:''}
+      <span class="tiny">${boxesTxt(v.qty,v.price)}</span>
+      <span class="tiny">• ${t('item.expires',{d:fmtShort(v.expDate)})}</span>
+      ${v.state==='open'?`<span class="tiny">• ${t('item.last',{d:fmtShort(v.deadline)})}</span>`:''}
     </div>
   </div>`;
-}
-
-function sheetNumber(id){
-  const d=new Date();
-  return 'RT-'+d.getFullYear()+'-'+String(100+id).slice(-3);
 }
 
 function viewSheet(distId){
@@ -707,59 +836,59 @@ function viewSheet(distId){
   const code='MRT'+distId.toUpperCase().slice(0,4)+today.getFullYear();
 
   return `
-  <button class="back" data-open="${distId}"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg> رجوع</button>
+  <button class="back" data-open="${distId}"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg> ${t('detail.back')}</button>
 
   <div class="sheet">
     <div class="hd">
       <div class="logo" style="background:linear-gradient(150deg,#12a594,#0b6b63)">S</div>
       <div>
-        <h3>إذن إرجاع بضاعة قريبة الانتهاء</h3>
-        <div class="no">رقم الإذن ${no}</div>
+        <h3>${t('sheet.title')}</h3>
+        <div class="no">${t('sheet.no',{no})}</div>
       </div>
-      <div class="stamp">جاهز للتسليم</div>
+      <div class="stamp">${t('sheet.stamp')}</div>
     </div>
 
-    <div class="kv"><span>من</span><span>${PHARMACY}</span></div>
-    <div class="kv"><span>إلى</span><span>${d.name}</span></div>
-    <div class="kv"><span>التاريخ</span><span>${fmtDate(today)}</span></div>
-    <div class="kv"><span>نافذة الإرجاع</span><span>${p.days} يوم قبل الانتهاء</span></div>
+    <div class="kv"><span>${t('sheet.from')}</span><span>${pharmName()}</span></div>
+    <div class="kv"><span>${t('sheet.to')}</span><span>${dName(d)}</span></div>
+    <div class="kv"><span>${t('sheet.date')}</span><span>${fmtDate(today)}</span></div>
+    <div class="kv"><span>${t('sheet.window')}</span><span>${t('sheet.windowVal',{n:p.days})}</span></div>
 
     <table class="tbl"><colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"></colgroup>
-      <thead><tr><th>الصنف</th><th>تشغيلة</th><th>كمية</th><th>قيمة</th></tr></thead>
+      <thead><tr><th>${t('sheet.colItem')}</th><th>${t('sheet.colBatch')}</th><th>${t('sheet.colQty')}</th><th>${t('sheet.colValue')}</th></tr></thead>
       <tbody>
-        ${items.map(v=>`<tr><td>${v.name}<div style="font-size:9.5px;color:#94a3b8">ينتهي ${fmtShort(v.expDate)}</div></td><td class="n">${v.batch}</td><td class="n">${v.qty}</td><td class="n">${money(v.value)}</td></tr>`).join('')}
+        ${items.map(v=>`<tr><td>${v.name}<div style="font-size:9.5px;color:#94a3b8">${t('item.expires',{d:fmtShort(v.expDate)})}</div></td><td class="n">${v.batch}</td><td class="n">${v.qty}</td><td class="n">${money(v.value)}</td></tr>`).join('')}
       </tbody>
     </table>
 
     <div class="tot">
-      <div class="r"><span>إجمالي القيمة</span><span>${money(total)} ج.م</span></div>
-      <div class="r"><span>خصم الإرجاع ${p.fee}%</span><span>${p.fee?('− '+money(feeAmt)+' ج.م'):'—'}</span></div>
-      <div class="r big"><span>صافي الرصيد المستحق</span><span>${money(net)} ج.م</span></div>
-      <div class="r" style="color:#0f766e"><span>${p.credit}</span><span>${p.collect}</span></div>
+      <div class="r"><span>${t('sheet.total')}</span><span>${money(total)} ${cur()}</span></div>
+      <div class="r"><span>${t('sheet.fee',{p:p.fee})}</span><span>${p.fee?('\u2212 '+money(feeAmt)+' '+cur()):'\u2014'}</span></div>
+      <div class="r big"><span>${t('sheet.net')}</span><span>${money(net)} ${cur()}</span></div>
+      <div class="r" style="color:#0f766e"><span>${t('pol.'+p.credit)}</span><span>${t('pol.'+p.collect)}</span></div>
     </div>
 
     <div class="barcode">${barcode(code)}</div>
     <div style="text-align:center;font-size:9.5px;color:#94a3b8;font-weight:700;margin-top:5px;letter-spacing:1px">${code}-${String(100+(S.sheets.length+1)).slice(-3)}</div>
 
-    <div class="sign"><div>توقيع الصيدلي</div><div>توقيع المندوب</div></div>
-    <div class="sheetfoot">Stockback · إدارة إرجاع الأدوية قريبة الانتهاء</div>
+    <div class="sign"><div>${t('sheet.signPh')}</div><div>${t('sheet.signRep')}</div></div>
+    <div class="sheetfoot">${t('sheet.footer')}</div>
   </div>
 
   <div class="btnrow">
     <button class="btn ghost" data-print="1">
       <svg viewBox="0 0 24 24"><path d="M7 9V4h10v5"/><path d="M5 9h14v7h-3v4H8v-4H5z"/></svg>
-      طباعة
+      ${t('sheet.print')}
     </button>
     <button class="btn ghost" data-share="${distId}">
       <svg viewBox="0 0 24 24"><path d="M12 16V4"/><path d="M8 8l4-4 4 4"/><path d="M5 14v5h14v-5"/></svg>
-      مشاركة
+      ${t('sheet.share')}
     </button>
   </div>
   <button class="btn" style="margin-top:9px" data-confirm="${distId}">
     <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
-    تأكيد الإرجاع
+    ${t('sheet.confirm')}
   </button>
-  <p class="note">التأكيد بيخصم القيمة من المخزون ويسجل الإذن في سجل الأذونات، ويستنى مندوب ${d.short}.</p>
+  <p class="note">${t('sheet.note',{name:dShort(d)})}</p>
   `;
 }
 
@@ -772,8 +901,8 @@ function barcode(seed){
 
 function viewPolicies(g){
   return `
-  <div class="sec"><h2>سياسات الموزعين</h2><span>تتحفظ لوحدها</span></div>
-  <p class="note" style="margin:0 2px 12px">دي الحاجة اللي مفيش حد بيعملها: كل موزع ليه نافذة وخصم مختلفين. عدّل الرقم وشوف المبالغ بتتغير فوراً.</p>
+  <div class="sec"><h2>${t('sec.policies')}</h2><span>${isAr()?'تتحفظ لوحدها':'saved automatically'}</span></div>
+  <p class="note" style="margin:0 2px 12px">${t('policies.intro')}</p>
   ${DISTS.map(d=>{
     const p=pol(d);
     return `
@@ -781,44 +910,44 @@ function viewPolicies(g){
       <div class="top">
         <div class="logo" style="background:linear-gradient(150deg,${d.c1},${d.c2})">${d.ini}</div>
         <div>
-          <div style="font-size:13px;font-weight:800">${d.name}</div>
-          <div style="font-size:10.5px;color:#64748b;font-weight:600">${p.credit} • ${p.collect}</div>
+          <div style="font-size:13px;font-weight:800">${dName(d)}</div>
+          <div style="font-size:10.5px;color:#64748b;font-weight:600">${t('pol.'+p.credit)} • ${t('pol.'+p.collect)}</div>
         </div>
       </div>
       <div class="grid2">
         <div>
-          <label>بيقبل الإرجاع قبل الانتهاء بـ (يوم)</label>
+          <label>${t('policies.days')}</label>
           <input type="number" inputmode="numeric" min="0" max="365" value="${p.days}" data-pol="${d.id}" data-k="days">
         </div>
         <div>
-          <label>خصم الإرجاع (%)</label>
+          <label>${t('policies.fee')}</label>
           <input type="number" inputmode="numeric" min="0" max="100" value="${p.fee}" data-pol="${d.id}" data-k="fee">
         </div>
       </div>
     </div>`;
   }).join('')}
-  <p class="note">لو الموزع قالك "بنقبل الإرجاع قبل الانتهاء بـ 60 يوم" اكتب 60. التطبيق يحسب آخر يوم ويطلع الأذن.</p>
-  <p class="note" style="text-align:center;margin-top:18px"><button class="back" style="color:#94a3b8" data-reset="1">إعادة ضبط البيانات التجريبية</button></p>`;
+  <p class="note">${t('policies.note')}</p>
+  <p class="note" style="text-align:center;margin-top:18px"><button class="back" style="color:#94a3b8" data-reset="1">${t('policies.reset')}</button></p>`;
 }
 
 function viewReceipts(){
   const s=S.sheets.slice().reverse();
   return `
-  <div class="sec"><h2>الأذونات</h2><span>${s.length} إذن</span></div>
+  <div class="sec"><h2>${t('sec.receipts')}</h2><span>${sheetN(s.length)}</span></div>
   ${s.length? s.map(r=>{
     const d=dist(r.d);
     return `<div class="rcard" data-open-sheet="${r.id}">
       <div class="ic"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 9h6"/></svg></div>
       <div>
-        <div style="font-size:12.5px;font-weight:800">${r.no} • ${d?d.name:''}</div>
-        <div style="font-size:10.5px;color:#64748b;font-weight:600">${r.date} • ${r.count} صنف</div>
+        <div style="font-size:12.5px;font-weight:800">${r.no} • ${d?dName(d):''}</div>
+        <div style="font-size:10.5px;color:#64748b;font-weight:600">${(r.ts?fmtShort(new Date(r.ts)):r.date)} • ${itemN(r.count)}</div>
       </div>
-      <div style="margin-inline-start:auto;font-size:13px;font-weight:800">${money(r.net)} <span style="font-size:10px;color:#64748b">ج.م</span></div>
+      <div style="margin-inline-start:auto;font-size:13px;font-weight:800">${money(r.net)} <span style="font-size:10px;color:#64748b">${cur()}</span></div>
     </div>`;
-  }).join('') : emptyBox('لسه مفيش أذونات. اضغط "إذن إرجاع" من أي موزع.')}`;
+  }).join('') : emptyBox(t('receipts.empty'))}`;
 }
 
-function emptyBox(t){ return `<div class="empty">${t}</div>`; }
+function emptyBox(txt){ return `<div class="empty">${txt}</div>`; }
 
 /* ============ events ============ */
 function bind(){
@@ -827,13 +956,13 @@ function bind(){
   document.querySelectorAll('[data-sheet]').forEach(el=>el.onclick=(e)=>{e.stopPropagation();go('sheet', el.dataset.sheet);});
   document.querySelectorAll('[data-print]').forEach(el=>el.onclick=()=>window.print());
   document.querySelectorAll('[data-share]').forEach(el=>el.onclick=()=>shareSheet(el.dataset.share));
-  document.querySelectorAll('[data-reset]').forEach(el=>el.onclick=()=>{ S={policies:{},returned:{},sheets:[]}; save(); toast('البيانات رجعت لحالتها'); render(); });
+  document.querySelectorAll('[data-reset]').forEach(el=>el.onclick=()=>{ S={policies:{},returned:{},sheets:[]}; save(); toast(t('toast.reset')); render(); });
   document.querySelectorAll('[data-confirm]').forEach(el=>el.onclick=()=>confirmReturn(el.dataset.confirm));
   document.querySelectorAll('[data-pol]').forEach(inp=>inp.onchange=()=>{
     const id=inp.dataset.pol, k=inp.dataset.k;
     const val=Math.max(0,Math.min(k==='fee'?100:365, parseInt(inp.value||'0',10)||0));
     S.policies[id]=Object.assign(pol(dist(id)),{[k]:val}); save();
-    toast(k==='days'?'اتحفظ: النافذة بقت '+val+' يوم':'اتحفظ: الخصم بقى '+val+'%');
+    toast(k==='days'?t('toast.savedDays',{n:val}):t('toast.savedFee',{p:val}));
     render();
   });
 }
@@ -846,10 +975,10 @@ function confirmReturn(distId){
   const total=items.reduce((s,v)=>s+v.value,0);
   const net=total-Math.round(total*p.fee/100);
   const no='RT-'+today.getFullYear()+'-'+String(100+(S.sheets.length+1)).slice(-3);
-  S.sheets.push({id:Date.now(), no, d:distId, date:fmtShort(today), net, count:items.length});
+  S.sheets.push({id:Date.now(), ts:today.getTime(), no, d:distId, date:fmtShort(today), net, count:items.length});
   items.forEach(v=>S.returned[v.id]=true);
   save();
-  toast('تم إنشاء الإذن '+no+' • '+money(net)+' ج.م');
+  toast(t('toast.created',{no, amt:money(net)}));
   go('receipts');
 }
 
@@ -857,10 +986,16 @@ function shareSheet(distId){
   const g=group()[distId]; const p=pol(g.d);
   const total=g.open.reduce((s,v)=>s+v.value,0);
   const net=total-Math.round(total*p.fee/100);
-  const txt=`إذن إرجاع — ${g.d.name}\n${PHARMACY}\n${pl(g.open.length,'صنف واحد','أصناف','صنف')} • ${money(net)} ج.م\nآخر موعد: ${g.next?fmtDate(g.next.deadline):''}\n${p.credit}`;
-  if(navigator.share){ navigator.share({title:'إذن إرجاع', text:txt}).catch(()=>{}); }
-  else if(navigator.clipboard){ navigator.clipboard.writeText(txt).then(()=>toast('الإذن اتنسخ — ابعته للمندوب')); }
-  else { toast('الإذن جاهز للطباعة'); }
+  const txt=[
+    t('share.title')+' — '+dName(g.d),
+    pharmName(),
+    itemN(g.open.length)+' • '+money(net)+' '+cur(),
+    t('share.last',{d:(g.next?fmtDate(g.next.deadline):'')}),
+    t('pol.'+p.credit)
+  ].join('\n');
+  if(navigator.share){ navigator.share({title:t('share.title'), text:txt}).catch(()=>{}); }
+  else if(navigator.clipboard){ navigator.clipboard.writeText(txt).then(()=>toast(t('toast.copied'))); }
+  else { toast(t('sheet.print')); }
 }
 
 let tId=null;
@@ -869,6 +1004,11 @@ function toast(msg){
   t.textContent=msg; t.classList.add('show');
   clearTimeout(tId); tId=setTimeout(()=>t.classList.remove('show'),2600);
 }
+
+document.querySelectorAll('.langswitch button').forEach(b=>{
+  b.onclick = () => { if(b.dataset.lang===LANG) return; LANG=b.dataset.lang; applyLang(); render(); };
+});
+applyLang();
 
 /* deep link: ?v=dist&d=ibnsina  |  ?v=sheet&d=ucp  |  ?v=policies */
 try{
