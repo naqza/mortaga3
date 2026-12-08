@@ -646,7 +646,8 @@ function viewPolicies(g){
       </div>
     </div>`;
   }).join('')}
-  <p class="note">لو الموزع قالك "بنقبل الإرجاع قبل الانتهاء بـ ٦٠ يوم" اكتب ٦٠. التطبيق يحسب آخر يوم ويطلع الأذن.</p>`;
+  <p class="note">لو الموزع قالك "بنقبل الإرجاع قبل الانتهاء بـ 60 يوم" اكتب 60. التطبيق يحسب آخر يوم ويطلع الأذن.</p>
+  <p class="note" style="text-align:center;margin-top:18px"><button class="back" style="color:#94a3b8" data-reset="1">إعادة ضبط البيانات التجريبية</button></p>`;
 }
 
 function viewReceipts(){
@@ -675,6 +676,7 @@ function bind(){
   document.querySelectorAll('[data-sheet]').forEach(el=>el.onclick=(e)=>{e.stopPropagation();go('sheet', el.dataset.sheet);});
   document.querySelectorAll('[data-print]').forEach(el=>el.onclick=()=>window.print());
   document.querySelectorAll('[data-share]').forEach(el=>el.onclick=()=>shareSheet(el.dataset.share));
+  document.querySelectorAll('[data-reset]').forEach(el=>el.onclick=()=>{ S={policies:{},returned:{},sheets:[]}; save(); toast('البيانات رجعت لحالتها'); render(); });
   document.querySelectorAll('[data-confirm]').forEach(el=>el.onclick=()=>confirmReturn(el.dataset.confirm));
   document.querySelectorAll('[data-pol]').forEach(inp=>inp.onchange=()=>{
     const id=inp.dataset.pol, k=inp.dataset.k;
