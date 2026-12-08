@@ -213,6 +213,7 @@ body{
 .tab.on{color:#0f766e;background:#ecfdf9}
 
 .empty{text-align:center;padding:34px 20px;color:var(--muted);font-size:12.5px;font-weight:600;line-height:1.8}
+.buildline{font-size:9.5px;color:#a3aeba;font-weight:700;text-align:center;margin:16px 0 0;letter-spacing:.4px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;direction:ltr}
 .toast{
   position:fixed;inset-inline:0;bottom:96px;margin:auto;width:max-content;max-width:88%;background:#0c1b2a;color:#fff;
   font-size:12px;font-weight:700;padding:11px 16px;border-radius:12px;box-shadow:0 12px 24px -12px #000;opacity:0;
@@ -313,6 +314,7 @@ body{
 
 <script>
 /* ============ language ============ */
+const BUILD = '2026-12-08 02:33';
 let LANG = 'ar';
 try{ const v=localStorage.getItem('sb:lang'); if(v==='ar'||v==='en') LANG=v; }catch(e){}
 const isAr = () => LANG==='ar';
@@ -352,7 +354,7 @@ const DICT = {
     'tick.title':'مؤشر الفلوس','tick.sub':'صافي كل شهر: رجع مقابل ضاع','tick.rate':'{p}% استرجاع',
     'tick.up':'رجع أكتر','tick.down':'ضاع أكتر','tick.pot':'لسه ممكن','tick.rec':'رجع','tick.lost':'ضاع',
     'home.foot':'الأرقام دي محسوبة من سياسة كل موزع: كام يوم قبل الانتهاء بيقبل الإرجاع، والخصم، ومين بياخد البضاعة.',
-    'demo.flag':'بيانات تجريبية','share.title':'إذن إرجاع','home.next':'أقرب موعد {d}','sec.loss':'خسارة',
+    'demo.flag':'بيانات تجريبية','build.label':'إصدار','share.title':'إذن إرجاع','home.next':'أقرب موعد {d}','sec.loss':'خسارة',
     'dists.note':'كل موزع ليه نافذة إرجاع مختلفة. التطبيق بيحسبها لوحده من تاريخ انتهاء التشغيلة.',
     'st.returned':'تم الإرجاع','tick.rateWord':'استرجاع','share.last':'آخر موعد: {d}','sheet.backSheets':'رجوع للأذونات','sheet.savedNote':'الإذن ده متسجل بتاريخ {d}.','sheet.noItems':'أصناف الإذن ده مش محفوظة — اعمل إرجاع جديد.'
   },
@@ -389,7 +391,7 @@ const DICT = {
     'tick.title':'Money index','tick.sub':'Monthly net: recovered vs lost','tick.rate':'{p}% recovered',
     'tick.up':'Recovered more','tick.down':'Lost more','tick.pot':'still recoverable','tick.rec':'rec','tick.lost':'lost',
     'home.foot':'Every number is computed from each distributor policy: how many days before expiry they accept returns, the fee, and who collects.',
-    'demo.flag':'Sample data','share.title':'Return sheet','home.next':'nearest {d}','sec.loss':'lost',
+    'demo.flag':'Sample data','build.label':'build','share.title':'Return sheet','home.next':'nearest {d}','sec.loss':'lost',
     'dists.note':'Each distributor has its own return window. The app works it out from each batch expiry.',
     'st.returned':'Returned','tick.rateWord':'recovered','share.last':'Last day: {d}','sheet.backSheets':'Back to sheets','sheet.savedNote':'This sheet was logged on {d}.','sheet.noItems':'Items were not stored for this sheet — create a new return.'
   }
@@ -713,6 +715,7 @@ function viewHome(g){
   `:''}
 
   <p class="note">${t('home.foot')} <span class="demoflag">${t('demo.flag')}</span></p>
+  <p class="buildline">Stockback · ${t('build.label')} ${BUILD}</p>
   `;
 }
 
@@ -968,7 +971,8 @@ function viewPolicies(g){
     </div>`;
   }).join('')}
   <p class="note">${t('policies.note')}</p>
-  <p class="note" style="text-align:center;margin-top:18px"><button class="back" style="color:#94a3b8" data-reset="1">${t('policies.reset')}</button></p>`;
+  <p class="note" style="text-align:center;margin-top:18px"><button class="back" style="color:#94a3b8" data-reset="1">${t('policies.reset')}</button></p>
+  <p class="buildline">Stockback · ${t('build.label')} ${BUILD}</p>`;
 }
 
 function viewReceipts(){
@@ -1072,6 +1076,19 @@ document.querySelectorAll('.langswitch button').forEach(b=>{
   b.onclick = () => { if(b.dataset.lang===LANG) return; LANG=b.dataset.lang; applyLang(); render(); };
 });
 applyLang();
+
+/* keep installed copies on the current build */
+if('serviceWorker' in navigator){
+  window.addEventListener('load', ()=>{
+    navigator.serviceWorker.register('sw.js', {updateViaCache:'none'}).then(reg=>{
+      reg.update().catch(()=>{});
+    }).catch(()=>{});
+  });
+  let reloaded=false;
+  navigator.serviceWorker.addEventListener('controllerchange', ()=>{
+    if(reloaded) return; reloaded=true; location.reload();
+  });
+}
 
 /* deep link: ?v=dist&d=ibnsina  |  ?v=sheet&d=ucp  |  ?v=policies */
 try{
