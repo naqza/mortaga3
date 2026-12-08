@@ -218,33 +218,32 @@ body{
 .toast.show{opacity:1;transform:none}
 .demoflag{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:700;color:#92400e;background:#fef3c7;border:1px solid #fde68a;border-radius:8px;padding:3px 8px}
 
-/* ---------- movement chart ---------- */
-.chart{background:var(--card);border-radius:22px;padding:15px 14px 13px;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.9);margin-top:12px;position:relative;overflow:hidden}
+/* ---------- movement arrows ---------- */
+.chart{background:var(--card);border-radius:22px;padding:15px 12px 13px;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.9);margin-top:12px;position:relative;overflow:hidden}
 .chart:before{content:"";position:absolute;inset-inline-start:-50px;top:-70px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(18,165,148,.14),rgba(18,165,148,0) 70%)}
-.chead{display:flex;align-items:flex-start;gap:8px;position:relative}
+.chead{display:flex;align-items:flex-start;gap:8px;position:relative;padding:0 2px}
 .chead .ct{font-size:13px;font-weight:800}
 .chead .cs{font-size:10.5px;color:var(--muted);font-weight:600;margin-top:2px}
 .rate{margin-inline-start:auto;font-size:10.5px;font-weight:800;color:#0f766e;background:#e6fbf6;border:1px solid #c7f0e7;border-radius:99px;padding:4px 9px;white-space:nowrap}
-.plot{position:relative;height:126px;margin:16px 0 0}
-.grid{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
-.grid i{display:block;height:1px;background:linear-gradient(to left,rgba(226,236,243,0) 0,rgba(226,236,243,.85) 10%,rgba(226,236,243,.85) 90%,rgba(226,236,243,0) 100%)}
-.bars{position:relative;z-index:2;display:flex;align-items:flex-end;justify-content:space-between;gap:7px;width:100%;height:100%}
-.m{flex:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
-.stack{width:100%;max-width:24px;height:100%;display:flex;flex-direction:column-reverse;justify-content:flex-start}
-.seg{width:100%;height:0;border-radius:5px;transition:height .7s cubic-bezier(.22,1,.36,1)}
-.seg.rec{background:linear-gradient(180deg,#19c2ae,#0b6b63);box-shadow:0 8px 14px -10px rgba(15,118,110,.95)}
-.seg.lost{background:linear-gradient(180deg,#fb7185,#be123c);margin-top:2px}
-.m.cur .seg.rec{background:linear-gradient(180deg,#2fe0c8,#0f766e);box-shadow:0 10px 18px -10px rgba(18,165,148,1)}
-.m.cur .stack{filter:drop-shadow(0 6px 10px rgba(18,165,148,.28))}
-.mlabel{font-size:9.5px;font-weight:700;color:#94a3b8;margin-top:8px;white-space:nowrap}
-.m.cur .mlabel{color:#0f766e}
-.legend{display:flex;gap:11px;flex-wrap:wrap;margin-top:11px}
+.moves{display:flex;flex-direction:column;gap:1px;margin-top:11px;position:relative}
+.mrow{display:grid;grid-template-columns:56px 1fr 1fr;align-items:center;gap:4px;padding:4px 8px;border-radius:12px}
+.mrow.cur{background:linear-gradient(90deg,rgba(18,165,148,.13),rgba(18,165,148,0) 72%)}
+.mlab{font-size:10.5px;font-weight:800;color:#64748b;min-width:54px}
+.mrow.cur .mlab{color:#0f766e}
+.a{display:flex;align-items:center;gap:5px;font-weight:800;font-feature-settings:"tnum";transition:opacity .45s ease,transform .55s cubic-bezier(.22,1,.36,1)}
+.a svg{width:var(--s,20px);height:var(--s,20px);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.a b{font-size:11px;min-width:46px;text-align:start}
+.a.up{color:#0b6b63}.a.up svg{stroke:#12b3a0;filter:drop-shadow(0 5px 9px rgba(18,165,148,.4))}
+.a.down{color:#a30f38}.a.down svg{stroke:#f43f5e;filter:drop-shadow(0 5px 9px rgba(244,63,94,.35))}
+.a.zero{opacity:.3}
+.legend{display:flex;gap:11px;flex-wrap:wrap;margin-top:11px;padding:0 2px}
 .legend span{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:700;color:#475569}
 .legend i{width:8px;height:8px;border-radius:3px;display:inline-block}
+.legend i.up{background:linear-gradient(180deg,#19c2ae,#0b6b63)}
+.legend i.down{background:linear-gradient(180deg,#fb7185,#be123c)}
+.legend i.pot{background:#e2e8f0}
 .cfoot{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px dashed #eef2f7;font-size:10.5px;font-weight:700;color:#334155}
 .cfoot span+span:before{content:"·";color:#cbd5e1;margin-inline-end:6px}
-.cfoot b{font-weight:800}
-
 @media print{
   body{background:#fff}
   .topbar,.tabbar,.back,.btn,.btnrow,.note,.hero,.stats,.sec{display:none!important}
@@ -408,7 +407,7 @@ function render(){
   if(route.name==='home') animateChart();
 }
 
-/* ============ movement chart: recovered vs lost per month ============ */
+/* ============ movement indicator: recovered (up) vs lost (down) per month ============ */
 const PAST = [ {rec:1850,lost:640}, {rec:2400,lost:520}, {rec:1600,lost:980}, {rec:3100,lost:410}, {rec:2750,lost:730} ];
 
 function months(){
@@ -425,45 +424,50 @@ function months(){
   return out;
 }
 
+function arrowRow(m, max){
+  const size = v => Math.round(14 + Math.min(1, v/max) * 15);
+  return `
+    <div class="mrow${m.cur?' cur':''}">
+      <div class="mlab">${m.label}</div>
+      <span class="a up${m.rec?'':' zero'}" style="--s:${size(m.rec)}px">
+        <b data-count="${m.rec}" data-fmt="money">0</b>
+        <svg viewBox="0 0 24 24"><path d="M12 20V5"/><path d="M5.5 11.5 12 5l6.5 6.5"/></svg>
+      </span>
+      <span class="a down${m.lost?'':' zero'}" style="--s:${size(m.lost)}px">
+        <b data-count="${m.lost}" data-fmt="money">0</b>
+        <svg viewBox="0 0 24 24"><path d="M12 4v15"/><path d="M5.5 12.5 12 19l6.5-6.5"/></svg>
+      </span>
+    </div>`;
+}
+
 function chartCard(){
   const ms=months();
   const g=group();
   const pot=Object.values(g).reduce((s,x)=>s+x.openValue,0);
-  const max=Math.max(...ms.map(m=>m.rec+m.lost))||1;
+  const max=Math.max(...ms.map(m=>Math.max(m.rec,m.lost)))||1;
   const totRec=ms.reduce((s,m)=>s+m.rec,0), totLost=ms.reduce((s,m)=>s+m.lost,0);
   const rate=Math.round(totRec/Math.max(1,totRec+totLost)*100);
   const cur=ms[ms.length-1];
+  const rows=ms.slice().reverse();
 
   return `
   <div class="chart">
     <div class="chead">
       <div>
         <div class="ct">حركة الفلوس</div>
-        <div class="cs">مسترجع مقابل ضايع — آخر 6 شهور</div>
+        <div class="cs">آخر 6 شهور · فلوس رجعت وفلوس ضاعت</div>
       </div>
       <div class="rate"><span data-count="${rate}">0</span>% استرجاع</div>
     </div>
 
-    <div class="plot">
-      <div class="grid"><i></i><i></i><i></i><i></i></div>
-      <div class="bars">
-        ${ms.map(m=>{
-          const h1=m.rec/max*100, h2=m.lost/max*100;
-          return `<div class="m${m.cur?' cur':''}">
-            <div class="stack">
-              <div class="seg rec" data-h="${h1.toFixed(1)}"></div>
-              <div class="seg lost" data-h="${h2.toFixed(1)}"></div>
-            </div>
-            <div class="mlabel">${m.label}</div>
-          </div>`;
-        }).join('')}
-      </div>
+    <div class="moves">
+      ${rows.map(m=>arrowRow(m,max)).join('')}
     </div>
 
     <div class="legend">
-      <span><i style="background:linear-gradient(180deg,#19c2ae,#0b6b63)"></i> استرجعت</span>
-      <span><i style="background:linear-gradient(180deg,#fb7185,#be123c)"></i> ضاع</span>
-      <span><i style="background:#e2e8f0"></i> لسه ممكن ${money(pot)} ج.م</span>
+      <span><i class="up"></i> رجع</span>
+      <span><i class="down"></i> ضاع</span>
+      <span><i class="pot"></i> لسه ممكن ${money(pot)} ج.م</span>
     </div>
 
     <div class="cfoot">
@@ -476,14 +480,22 @@ function chartCard(){
 
 function animateChart(){
   const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const segs=[...document.querySelectorAll('.seg')];
-  if(reduce){ segs.forEach(s=>s.style.height=s.dataset.h+'%'); document.querySelectorAll('[data-count]').forEach(e=>e.textContent=e.dataset.count); return; }
+  const arrows=[...document.querySelectorAll('.a')];
+  const counters=[...document.querySelectorAll('[data-count]')];
+  const settle=()=>{ arrows.forEach(a=>{a.style.opacity='';a.style.transform='';});
+    counters.forEach(el=>{ const t=+el.dataset.count; el.textContent = el.dataset.fmt==='money' ? money(t) : t; }); };
+  if(reduce){ settle(); return; }
+
+  arrows.forEach(a=>{ a.style.opacity=0; a.style.transform='translateY('+(a.classList.contains('up')?-9:9)+'px)'; });
   requestAnimationFrame(()=>{
-    segs.forEach((s,i)=>{ s.style.transitionDelay=(i*26)+'ms'; s.style.height=s.dataset.h+'%'; });
+    arrows.forEach((a,i)=>{ a.style.transitionDelay=(i*20)+'ms'; a.style.opacity=''; a.style.transform=''; });
   });
-  document.querySelectorAll('[data-count]').forEach(el=>{
-    const target=+el.dataset.count, t0=performance.now(), dur=750;
-    const step=t=>{ const k=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-k,3); el.textContent=Math.round(target*e); if(k<1) requestAnimationFrame(step); };
+
+  counters.forEach(el=>{
+    const target=+el.dataset.count, isMoney=el.dataset.fmt==='money', t0=performance.now(), dur=700;
+    const step=t=>{ const k=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-k,3);
+      el.textContent = isMoney ? money(target*e) : Math.round(target*e);
+      if(k<1) requestAnimationFrame(step); };
     requestAnimationFrame(step);
   });
 }
