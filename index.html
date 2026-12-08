@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b3b3a">
-<title>مرتجع — مواعيد إرجاع الموزعين</title>
+<title>Stockback — مواعيد إرجاع الموزعين</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
@@ -165,6 +165,7 @@ body{
 .sign{display:flex;gap:10px;margin-top:16px}
 .sign div{flex:1;text-align:center;font-size:10px;color:var(--muted);font-weight:700}
 .sign div:before{content:"";display:block;height:1px;background:#cbd5e1;margin-bottom:26px}
+.sheetfoot{margin-top:14px;padding-top:10px;border-top:1px solid #f1f5f9;text-align:center;font-size:9px;font-weight:700;color:#94a3b8;letter-spacing:.4px}
 
 /* ---------- buttons ---------- */
 .btn{
@@ -218,25 +219,33 @@ body{
 .toast.show{opacity:1;transform:none}
 .demoflag{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:700;color:#92400e;background:#fef3c7;border:1px solid #fde68a;border-radius:8px;padding:3px 8px}
 
-/* ---------- movement arrows ---------- */
-.chart{background:var(--card);border-radius:22px;padding:15px 12px 13px;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.9);margin-top:12px;position:relative;overflow:hidden}
+/* ---------- movement ticker ---------- */
+.chart{background:var(--card);border-radius:22px;padding:15px 12px 12px;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.9);margin-top:12px;position:relative;overflow:hidden}
 .chart:before{content:"";position:absolute;inset-inline-start:-50px;top:-70px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(18,165,148,.14),rgba(18,165,148,0) 70%)}
 .chead{display:flex;align-items:flex-start;gap:8px;position:relative;padding:0 2px}
 .chead .ct{font-size:13px;font-weight:800}
 .chead .cs{font-size:10.5px;color:var(--muted);font-weight:600;margin-top:2px}
 .rate{margin-inline-start:auto;font-size:10.5px;font-weight:800;color:#0f766e;background:#e6fbf6;border:1px solid #c7f0e7;border-radius:99px;padding:4px 9px;white-space:nowrap}
-.moves{display:flex;flex-direction:column;gap:1px;margin-top:11px;position:relative}
-.mrow{display:grid;grid-template-columns:56px 1fr 1fr;align-items:center;gap:4px;padding:4px 8px;border-radius:12px}
-.mrow.cur{background:linear-gradient(90deg,rgba(18,165,148,.13),rgba(18,165,148,0) 72%)}
-.mlab{font-size:10.5px;font-weight:800;color:#64748b;min-width:54px}
-.mrow.cur .mlab{color:#0f766e}
-.a{display:flex;align-items:center;gap:5px;font-weight:800;font-feature-settings:"tnum";transition:opacity .45s ease,transform .55s cubic-bezier(.22,1,.36,1)}
-.a svg{width:var(--s,20px);height:var(--s,20px);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
-.a b{font-size:11px;min-width:46px;text-align:start}
-.a.up{color:#0b6b63}.a.up svg{stroke:#12b3a0;filter:drop-shadow(0 5px 9px rgba(18,165,148,.4))}
-.a.down{color:#a30f38}.a.down svg{stroke:#f43f5e;filter:drop-shadow(0 5px 9px rgba(244,63,94,.35))}
-.a.zero{opacity:.3}
-.legend{display:flex;gap:11px;flex-wrap:wrap;margin-top:11px;padding:0 2px}
+.tick{margin-top:10px;position:relative}
+.trow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:7px 8px;border-radius:12px;border-bottom:1px solid #f4f7fa}
+.trow:last-child{border-bottom:0}
+.trow.cur{background:linear-gradient(90deg,rgba(18,165,148,.13),rgba(18,165,148,0) 72%);border-bottom-color:transparent}
+.tsym{font-size:11px;font-weight:800;color:#475569;min-width:56px}
+.trow.cur .tsym{color:#0f766e}
+.tval{margin-inline-start:auto;display:flex;align-items:center;gap:7px}
+.a{display:inline-flex;align-items:center;gap:4px;font-weight:800;font-feature-settings:"tnum";transition:opacity .45s ease,transform .55s cubic-bezier(.22,1,.36,1)}
+.a b{font-size:12.5px;min-width:56px;text-align:right;direction:ltr;unicode-bidi:isolate}
+.a svg{width:var(--s,18px);height:var(--s,18px);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.a.up{color:#0b6b63}.a.up svg{stroke:#12b3a0;filter:drop-shadow(0 4px 8px rgba(18,165,148,.45))}
+.a.down{color:#a30f38}.a.down svg{stroke:#f43f5e;filter:drop-shadow(0 4px 8px rgba(244,63,94,.4))}
+.a.flat{color:#64748b}.a.flat svg{stroke:#94a3b8;filter:none}
+.pct{font-size:10px;font-weight:800;padding:3px 6px;border-radius:8px;min-width:48px;text-align:center;font-feature-settings:"tnum";direction:ltr;unicode-bidi:isolate;transition:opacity .45s ease}
+.pct.up{color:#0b6b63;background:#e6fbf6;border:1px solid #c7f0e7}
+.pct.down{color:#a30f38;background:#fee2e6;border:1px solid #fbc8d2}
+.pct.flat{color:#64748b;background:#f1f5f9;border:1px solid #e2e8f0}
+.tsub{flex-basis:100%;font-size:9.5px;font-weight:600;color:#94a3b8;margin-top:-2px;padding-inline-start:2px}
+.tsub b{color:#64748b;font-weight:800}
+.legend{display:flex;gap:11px;flex-wrap:wrap;margin-top:10px;padding:0 2px}
 .legend span{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:700;color:#475569}
 .legend i{width:8px;height:8px;border-radius:3px;display:inline-block}
 .legend i.up{background:linear-gradient(180deg,#19c2ae,#0b6b63)}
@@ -255,9 +264,9 @@ body{
 <body>
 <div class="app">
   <header class="topbar">
-    <div class="brandmark">م</div>
+    <div class="brandmark">S</div>
     <div>
-      <h1>مرتجع</h1>
+      <h1>Stockback</h1>
       <p>صيدلية النور • المهندسين</p>
     </div>
     <div class="iconbtn" aria-hidden="true">
@@ -407,7 +416,7 @@ function render(){
   if(route.name==='home') animateChart();
 }
 
-/* ============ movement indicator: recovered (up) vs lost (down) per month ============ */
+/* ============ movement ticker: net money recovered vs lost, month by month ============ */
 const PAST = [ {rec:1850,lost:640}, {rec:2400,lost:520}, {rec:1600,lost:980}, {rec:3100,lost:410}, {rec:2750,lost:730} ];
 
 function months(){
@@ -424,19 +433,29 @@ function months(){
   return out;
 }
 
-function arrowRow(m, max){
-  const size = v => Math.round(14 + Math.min(1, v/max) * 15);
+function fmtSigned(v){ return (v>0?'+':v<0?'\u2212':'') + money(Math.abs(v)); }
+function fmtPct(v){ return (v>0?'+':v<0?'\u2212':'') + Math.round(Math.abs(v)) + '%'; }
+
+function tickRow(m, max){
+  const net = m.rec - m.lost;
+  const exp = m.rec + m.lost;
+  const share = exp ? Math.round(net/exp*100) : 0;
+  const dir = !exp ? 'flat' : (net >= 0 ? 'up' : 'down');
+  const size = Math.round(15 + Math.min(1, Math.abs(net)/max) * 14);
+
   return `
-    <div class="mrow${m.cur?' cur':''}">
-      <div class="mlab">${m.label}</div>
-      <span class="a up${m.rec?'':' zero'}" style="--s:${size(m.rec)}px">
-        <b data-count="${m.rec}" data-fmt="money">0</b>
-        <svg viewBox="0 0 24 24"><path d="M12 20V5"/><path d="M5.5 11.5 12 5l6.5 6.5"/></svg>
-      </span>
-      <span class="a down${m.lost?'':' zero'}" style="--s:${size(m.lost)}px">
-        <b data-count="${m.lost}" data-fmt="money">0</b>
-        <svg viewBox="0 0 24 24"><path d="M12 4v15"/><path d="M5.5 12.5 12 19l6.5-6.5"/></svg>
-      </span>
+    <div class="trow${m.cur?' cur':''}">
+      <div class="tsym">${m.label}</div>
+      <div class="tval">
+        <span class="a ${dir}" style="--s:${size}px">
+          ${dir==='down'
+            ? `<svg viewBox="0 0 24 24"><path d="M12 4v15"/><path d="M5.5 12.5 12 19l6.5-6.5"/></svg>`
+            : `<svg viewBox="0 0 24 24"><path d="M12 20V5"/><path d="M5.5 11.5 12 5l6.5 6.5"/></svg>`}
+          <b data-count="${net}" data-fmt="signed">0</b>
+        </span>
+        <span class="pct ${dir}" data-count="${share}" data-fmt="pct">0%</span>
+      </div>
+      <div class="tsub">رجع <b>${money(m.rec)}</b> · ضاع <b>${money(m.lost)}</b></div>
     </div>`;
 }
 
@@ -444,7 +463,7 @@ function chartCard(){
   const ms=months();
   const g=group();
   const pot=Object.values(g).reduce((s,x)=>s+x.openValue,0);
-  const max=Math.max(...ms.map(m=>Math.max(m.rec,m.lost)))||1;
+  const max=Math.max(...ms.map(m=>Math.abs(m.rec-m.lost)))||1;
   const totRec=ms.reduce((s,m)=>s+m.rec,0), totLost=ms.reduce((s,m)=>s+m.lost,0);
   const rate=Math.round(totRec/Math.max(1,totRec+totLost)*100);
   const cur=ms[ms.length-1];
@@ -454,19 +473,19 @@ function chartCard(){
   <div class="chart">
     <div class="chead">
       <div>
-        <div class="ct">حركة الفلوس</div>
-        <div class="cs">آخر 6 شهور · فلوس رجعت وفلوس ضاعت</div>
+        <div class="ct">مؤشر الفلوس</div>
+        <div class="cs">صافي كل شهر: رجع مقابل ضاع</div>
       </div>
       <div class="rate"><span data-count="${rate}">0</span>% استرجاع</div>
     </div>
 
-    <div class="moves">
-      ${rows.map(m=>arrowRow(m,max)).join('')}
+    <div class="tick">
+      ${rows.map(m=>tickRow(m,max)).join('')}
     </div>
 
     <div class="legend">
-      <span><i class="up"></i> رجع</span>
-      <span><i class="down"></i> ضاع</span>
+      <span><i class="up"></i> رجع أكتر</span>
+      <span><i class="down"></i> ضاع أكتر</span>
       <span><i class="pot"></i> لسه ممكن ${money(pot)} ج.م</span>
     </div>
 
@@ -481,20 +500,29 @@ function chartCard(){
 function animateChart(){
   const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const arrows=[...document.querySelectorAll('.a')];
+  const pills=[...document.querySelectorAll('.pct')];
   const counters=[...document.querySelectorAll('[data-count]')];
-  const settle=()=>{ arrows.forEach(a=>{a.style.opacity='';a.style.transform='';});
-    counters.forEach(el=>{ const t=+el.dataset.count; el.textContent = el.dataset.fmt==='money' ? money(t) : t; }); };
-  if(reduce){ settle(); return; }
+  const paint=el=>{
+    const target=+el.dataset.count;
+    el.textContent = el.dataset.fmt==='money' ? money(target)
+                   : el.dataset.fmt==='signed' ? fmtSigned(target)
+                   : el.dataset.fmt==='pct' ? fmtPct(target) : target;
+  };
+  if(reduce){ arrows.forEach(a=>{a.style.opacity='';a.style.transform='';}); counters.forEach(paint); return; }
 
-  arrows.forEach(a=>{ a.style.opacity=0; a.style.transform='translateY('+(a.classList.contains('up')?-9:9)+'px)'; });
+  arrows.forEach(a=>{ a.style.opacity=0; a.style.transform='translateY('+(a.classList.contains('down')?8:-8)+'px)'; });
+  pills.forEach(p=>{ p.style.opacity=0; });
   requestAnimationFrame(()=>{
-    arrows.forEach((a,i)=>{ a.style.transitionDelay=(i*20)+'ms'; a.style.opacity=''; a.style.transform=''; });
+    arrows.forEach((a,i)=>{ a.style.transitionDelay=(i*22)+'ms'; a.style.opacity=''; a.style.transform=''; });
+    pills.forEach((p,i)=>{ p.style.transitionDelay=(i*22+60)+'ms'; p.style.opacity=''; });
   });
 
   counters.forEach(el=>{
-    const target=+el.dataset.count, isMoney=el.dataset.fmt==='money', t0=performance.now(), dur=700;
-    const step=t=>{ const k=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-k,3);
-      el.textContent = isMoney ? money(target*e) : Math.round(target*e);
+    const target=+el.dataset.count, t0=performance.now(), dur=700;
+    const step=t=>{ const k=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-k,3), v=target*e;
+      el.textContent = el.dataset.fmt==='money' ? money(v)
+                     : el.dataset.fmt==='signed' ? fmtSigned(v)
+                     : el.dataset.fmt==='pct' ? fmtPct(v) : Math.round(v);
       if(k<1) requestAnimationFrame(step); };
     requestAnimationFrame(step);
   });
@@ -683,7 +711,7 @@ function viewSheet(distId){
 
   <div class="sheet">
     <div class="hd">
-      <div class="logo" style="background:linear-gradient(150deg,#12a594,#0b6b63)">م</div>
+      <div class="logo" style="background:linear-gradient(150deg,#12a594,#0b6b63)">S</div>
       <div>
         <h3>إذن إرجاع بضاعة قريبة الانتهاء</h3>
         <div class="no">رقم الإذن ${no}</div>
@@ -714,6 +742,7 @@ function viewSheet(distId){
     <div style="text-align:center;font-size:9.5px;color:#94a3b8;font-weight:700;margin-top:5px;letter-spacing:1px">${code}-${String(100+(S.sheets.length+1)).slice(-3)}</div>
 
     <div class="sign"><div>توقيع الصيدلي</div><div>توقيع المندوب</div></div>
+    <div class="sheetfoot">Stockback · إدارة إرجاع الأدوية قريبة الانتهاء</div>
   </div>
 
   <div class="btnrow">
