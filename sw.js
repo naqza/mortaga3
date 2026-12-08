@@ -1,5 +1,5 @@
 /* Stockback — network-first for the app document so an installed copy always gets the current build */
-const CACHE = 'stockback-2026-12-08-0305';
+const CACHE = 'stockback-2026-12-08-0315';
 
 self.addEventListener('install', () => self.skipWaiting());
 
@@ -13,6 +13,17 @@ self.addEventListener('activate', event => {
 
 self.addEventListener('fetch', event => {
   const req = event.request;
+  if (req.url.indexOf('/vendor/') !== -1) {
+    event.respondWith((async () => {
+      const c = await caches.open(CACHE);
+      const hit = await c.match(req);
+      if (hit) return hit;
+      const fresh = await fetch(req);
+      c.put(req, fresh.clone());
+      return fresh;
+    })());
+    return;
+  }
   if (req.mode === 'navigate') {
     event.respondWith((async () => {
       try {

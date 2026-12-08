@@ -174,6 +174,11 @@ body{
 .sheetcount{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:11px}
 .sheetcount .cnt{font-size:10.5px;font-weight:800;color:#0f766e;background:#e8f6f3;border:1px solid #cfebe6;border-radius:999px;padding:3px 9px}
 .sheetcount .qhint{font-size:9.5px;font-weight:700;color:#94a3b8}
+.sheet.exporting{background:#fff!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:20px 20px 52px!important}
+.sheet.exporting .qtyin{border:0!important;background:none!important;box-shadow:none!important;color:#0b3b3a!important}
+.sheet.exporting .qhint{display:none!important}
+.sheet.exporting .hd .logo{background:#0f766e!important;box-shadow:none!important}
+.sheet.exporting .sheetfoot{letter-spacing:0!important}
 .barcode{display:flex;gap:2px;align-items:flex-end;height:34px;margin-top:14px;justify-content:center;opacity:.75}
 .barcode i{display:block;width:2px;background:#0c1b2a;border-radius:1px}
 .sign{display:flex;gap:10px;margin-top:16px}
@@ -191,7 +196,9 @@ body{
 .btn:active{transform:translateY(1px)}
 .btn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.9}
 .btn.ghost{background:#fff;color:#0f766e;border:1px solid #cfe8e3;box-shadow:0 6px 14px -10px rgba(16,24,40,.4)}
-.btnrow{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:11px}
+.btnrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:11px}
+.btnrow .btn{padding:12px 4px;font-size:11.5px;gap:5px;border-radius:13px}
+.btnrow .btn svg{width:15px;height:15px;flex:0 0 auto}
 .note{font-size:11px;color:var(--muted);line-height:1.7;margin:10px 2px 0;font-weight:600}
 
 /* ---------- policies ---------- */
@@ -329,7 +336,7 @@ body{
 
 <script>
 /* ============ language ============ */
-const BUILD = '2026-12-08 03:05';
+const BUILD = '2026-12-08 03:15';
 let LANG = 'ar';
 try{ const v=localStorage.getItem('sb:lang'); if(v==='ar'||v==='en') LANG=v; }catch(e){}
 const isAr = () => LANG==='ar';
@@ -359,6 +366,7 @@ const DICT = {
     'sheet.note':'التأكيد بيخصم القيمة من المخزون ويسجل الإذن في سجل الأذونات، ويستنى مندوب {name}.',
     'sheet.signPh':'توقيع الصيدلي','sheet.signRep':'توقيع المندوب',
     'sheet.footer':'Stockback · إدارة إرجاع الأدوية قريبة الانتهاء',
+    'sheet.pdf':'PDF','toast.pdfWorking':'بنجهّز الـPDF…','toast.pdfReady':'تم تنزيل الـPDF','toast.pdfFail':'مش عارف أعمل الـPDF على الجهاز ده',
     'logo.title':'لوجو الصيدلية','logo.sub':'دلوقتي عليه لوجو تجريبي — اختار صورة من الموبايل عشان تبدله','logo.pick':'اختار صورة','logo.clear':'رجّع اللوجو التجريبي',
     'toast.logoSaved':'تم حفظ اللوجو','toast.logoCleared':'تم مسح لوجوك — رجع اللوجو التجريبي','toast.logoFail':'مش عارف أقرا الصورة دي',
     'policies.intro':'دي الحاجة اللي مفيش حد بيعملها: كل موزع ليه نافذة وخصم مختلفين. عدّل الرقم وشوف المبالغ بتتغير فوراً.',
@@ -399,6 +407,7 @@ const DICT = {
     'sheet.note':'Confirming removes the value from stock and logs the sheet under Sheets. It waits for the {name} rep.',
     'sheet.signPh':'Pharmacist','sheet.signRep':'Rep',
     'sheet.footer':'Stockback · near-expiry returns management',
+    'sheet.pdf':'PDF','toast.pdfWorking':'Building the PDF…','toast.pdfReady':'PDF downloaded','toast.pdfFail':"Couldn't build the PDF on this device",
     'logo.title':'Pharmacy logo','logo.sub':'Sample logo is on — pick an image from the phone to swap it','logo.pick':'Choose image','logo.clear':'Use the sample logo',
     'toast.logoSaved':'Logo saved','toast.logoCleared':'Your logo removed — back to the sample logo','toast.logoFail':"Couldn't read that image",
     'policies.intro':'The part nobody sells: every distributor has its own window and fee. Change a number and the money moves.',
@@ -925,13 +934,17 @@ function viewSheet(distId){
   ${sheetDoc(d, p, items, no, today, true)}
 
   <div class="btnrow">
-    <button class="btn ghost" data-print="1">
-      <svg viewBox="0 0 24 24"><path d="M7 9V4h10v5"/><path d="M5 9h14v7h-3v4H8v-4H5z"/></svg>
-      ${t('sheet.print')}
-    </button>
     <button class="btn ghost" data-share="${distId}">
       <svg viewBox="0 0 24 24"><path d="M12 16V4"/><path d="M8 8l4-4 4 4"/><path d="M5 14v5h14v-5"/></svg>
       ${t('sheet.share')}
+    </button>
+    <button class="btn ghost" data-pdf="${no}">
+      <svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h1.7a1.5 1.5 0 0 1 0 3H10z"/><path d="M10 15v3"/></svg>
+      ${t('sheet.pdf')}
+    </button>
+    <button class="btn ghost" data-print="1">
+      <svg viewBox="0 0 24 24"><path d="M7 9V4h10v5"/><path d="M5 9h14v7h-3v4H8v-4H5z"/></svg>
+      ${t('sheet.print')}
     </button>
   </div>
   <button class="btn" style="margin-top:9px" data-confirm="${distId}">
@@ -961,13 +974,17 @@ function viewSavedSheet(id){
   ${items.length?'':`<p class="note">${t('sheet.noItems')}</p>`}
 
   <div class="btnrow">
-    <button class="btn ghost" data-print="1">
-      <svg viewBox="0 0 24 24"><path d="M7 9V4h10v5"/><path d="M5 9h14v7h-3v4H8v-4H5z"/></svg>
-      ${t('sheet.print')}
-    </button>
     <button class="btn ghost" data-share-saved="${r.id}">
       <svg viewBox="0 0 24 24"><path d="M12 16V4"/><path d="M8 8l4-4 4 4"/><path d="M5 14v5h14v-5"/></svg>
       ${t('sheet.share')}
+    </button>
+    <button class="btn ghost" data-pdf="${r.no}">
+      <svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h1.7a1.5 1.5 0 0 1 0 3H10z"/><path d="M10 15v3"/></svg>
+      ${t('sheet.pdf')}
+    </button>
+    <button class="btn ghost" data-print="1">
+      <svg viewBox="0 0 24 24"><path d="M7 9V4h10v5"/><path d="M5 9h14v7h-3v4H8v-4H5z"/></svg>
+      ${t('sheet.print')}
     </button>
   </div>
   <p class="note">${t('sheet.savedNote',{d:fmtDate(dateObj)})}</p>
@@ -1057,6 +1074,7 @@ function bind(){
   document.querySelectorAll('[data-share-saved]').forEach(el=>el.onclick=()=>shareSaved(el.dataset.shareSaved));
   document.querySelectorAll('[data-reset]').forEach(el=>el.onclick=()=>{ S={policies:{},returned:{},sheets:[],qtyEdits:{}}; save(); toast(t('toast.reset')); render(); });
   document.querySelectorAll('[data-confirm]').forEach(el=>el.onclick=()=>confirmReturn(el.dataset.confirm));
+  document.querySelectorAll('[data-pdf]').forEach(el=>el.onclick=()=>exportSheetPDF(el.dataset.pdf));
   document.querySelectorAll('[data-qty]').forEach(inp=>{
     inp.oninput=()=>recalcSheet();
     inp.onchange=()=>{
@@ -1097,6 +1115,89 @@ function readLogo(file){
   };
   fr.onerror=()=>toast(t('toast.logoFail'));
   fr.readAsDataURL(file);
+}
+
+let h2cPromise=null;
+function loadH2C(){
+  if(window.html2canvas) return Promise.resolve(window.html2canvas);
+  if(!h2cPromise) h2cPromise=new Promise((res,rej)=>{
+    const sc=document.createElement('script');
+    sc.src='vendor/html2canvas.min.js';
+    sc.onload=()=>window.html2canvas?res(window.html2canvas):rej(new Error('missing'));
+    sc.onerror=()=>rej(new Error('load'));
+    document.head.appendChild(sc);
+  });
+  return h2cPromise;
+}
+
+function jpegToPDF(dataUrl, pxW, pxH){
+  const PW=306, PH=Math.round(PW*pxH/pxW);
+  const bin=atob(dataUrl.split(',')[1]);
+  const img=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++) img[i]=bin.charCodeAt(i);
+  const enc=new TextEncoder();
+  const chunks=[]; const offsets={}; let len=0;
+  const put=d=>{ const b=(typeof d==='string')?enc.encode(d):d; chunks.push(b); len+=b.length; };
+  const obj=(n,body)=>{ offsets[n]=len; put(n+' 0 obj\n'+body+'\nendobj\n'); };
+  put('%PDF-1.4\n');
+  obj(1,'<< /Type /Catalog /Pages 2 0 R >>');
+  obj(2,'<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
+  obj(3,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+PW+' '+PH+'] /Resources << /XObject << /Im0 5 0 R >> >> /Contents 4 0 R >>');
+  const content='q\n'+PW+' 0 0 '+PH+' 0 0 cm\n/Im0 Do\nQ\n';
+  obj(4,'<< /Length '+content.length+' >>\nstream\n'+content+'endstream');
+  offsets[5]=len;
+  put('5 0 obj\n<< /Type /XObject /Subtype /Image /Width '+pxW+' /Height '+pxH+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+img.length+' >>\nstream\n');
+  put(img); put('\nendstream\nendobj\n');
+  const xrefPos=len;
+  let xref='xref\n0 6\n0000000000 65535 f \n';
+  for(let n=1;n<=5;n++) xref+=String(offsets[n]).padStart(10,'0')+' 00000 n \n';
+  put(xref);
+  put('trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+xrefPos+'\n%%EOF\n');
+  return new Blob(chunks,{type:'application/pdf'});
+}
+
+async function svgToPng(src){
+  const img=new Image();
+  img.src=src;
+  try{ await img.decode(); }catch(e){ await new Promise(r=>{img.onload=r;img.onerror=r;}); }
+  const N=256, c=document.createElement('canvas'); c.width=N; c.height=N;
+  c.getContext('2d').drawImage(img,0,0,N,N);
+  return c.toDataURL('image/png');
+}
+
+async function exportSheetPDF(no){
+  const sheet=document.querySelector('.sheet');
+  if(!sheet) return;
+  toast(t('toast.pdfWorking'));
+  let exporting=false;
+  try{
+    const h2c=await loadH2C();
+    sheet.classList.add('exporting'); exporting=true;
+    const logoImgEl=sheet.querySelector('.hd .logo img');
+    let logoBack=null;
+    if(logoImgEl && logoImgEl.src.indexOf('data:image/svg')===0){
+      logoBack=logoImgEl.src;
+      try{ logoImgEl.src=await svgToPng(logoBack); }catch(e){}
+      await new Promise(r=>setTimeout(r,120));
+    }
+    const canvas=await h2c(sheet,{scale:3,backgroundColor:'#ffffff',logging:false,useCORS:true});
+    sheet.classList.remove('exporting'); exporting=false;
+    if(logoBack && logoImgEl) logoImgEl.src=logoBack;
+    const blob=jpegToPDF(canvas.toDataURL('image/jpeg',0.92), canvas.width, canvas.height);
+    const fname='Stockback-'+(no||'sheet')+'-'+String(LANG).toUpperCase()+'.pdf';
+    const file=new File([blob],fname,{type:'application/pdf'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a'); a.href=url; a.download=fname; a.rel='noopener';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),6000);
+    toast(t('toast.pdfReady'));
+    if(navigator.canShare && navigator.canShare({files:[file]})){
+      try{ await navigator.share({files:[file], title:t('sheet.title')}); }catch(e){}
+    }
+  }catch(e){
+    if(exporting) sheet.classList.remove('exporting');
+    toast(t('toast.pdfFail'));
+  }
 }
 
 function recalcSheet(){
